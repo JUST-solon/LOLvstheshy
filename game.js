@@ -25,10 +25,12 @@
   const PEA_DAMAGE = 20;           // Normal Zombie = 200 HP (10 Peas), Mordekaiser = 600 HP (30 Peas = 3x)
   const NORMAL_ZOMBIE_BITE = 30;   // Mordekaiser Mace Smash = 60 DMG (2x Normal Zombie attack!)
 
-  // Hero Definitions
+  // Hero Definitions (with concise in-game card tooltip summaries!)
   const HERO_DEFS = {
     uzi: {
       id: "uzi",
+      shortName: "Uzi",
+      briefTip: "经济核心 · 每 15.4 秒产出 +25 奖杯（产杯量再 +25%）",
       cost: 50,
       cdMax: 5.0,
       cardKey: "uzi_card",
@@ -36,6 +38,8 @@
     },
     bin: {
       id: "bin",
+      shortName: "钢背兽 Bin",
+      briefTip: "左键点击切换：钢背坚果级减伤 / 健身近战三连拳",
       cost: 100,
       cdMax: 15.0,
       cardKey: "bin_card",
@@ -43,6 +47,8 @@
     },
     knight: {
       id: "knight",
+      shortName: "knight",
+      briefTip: "灵体婴儿普攻 · 每 3 击完全隐身，破隐手里剑 5 倍暴击(100伤)",
       cost: 100,
       cdMax: 5.0,
       cardKey: "knight_card",
@@ -50,10 +56,21 @@
     },
     jkl: {
       id: "jkl",
-      cost: 225,
+      shortName: "哥哥 JackeyLove",
+      briefTip: "上中下三路齐发 · 3倍攻速音符(15伤) · 0.5%概率魅惑反杀",
+      cost: 300,
       cdMax: 10.0,
       cardKey: "jkl_card",
       spriteKey: "jkl_normal"
+    },
+    creme: {
+      id: "creme",
+      shortName: "小奶油 Creme",
+      briefTip: "无普攻 · 点击释放永恩 E+R 斩杀整路(1800伤秒杀) · 15秒冷却",
+      cost: 225,
+      cdMax: 15.0,
+      cardKey: "creme_card",
+      spriteKey: "creme_normal"
     }
   };
 
@@ -67,19 +84,19 @@
       startTrophies: 150,
       deck: ["knight"],
       daveLines: [
-        "兄弟们！门外全是姜丝大军，冲着咱们的全球总决赛奖杯来了！",
-        "点击天上掉落的【世界赛奖杯】收集经费，攒够 100 即可部署【knight】上场防守！",
-        "knight 每发射三次灵体婴儿就会进入完全隐身，下一击阿卡丽显形砍出三倍伤害！准备迎战！"
+        "【第一章 · 暗影破晓】午夜的 LPL 荣誉陈列室警报大作！一群狂热的“姜丝”冲破了外院栅栏，眼里冒着绿光，直奔大厅里那座金光闪闪的全球总决赛奖杯而来！",
+        "千钧一发之际，整片前院只剩正中一条小路还能死守。左手 knight 默默走上草坪拉低兜帽：“别慌，大赛舞台我最熟——先隐个身，等他们走到脸上再一刀带走。”",
+        "兄弟们顶住啊！门外第一波先锋已经摸到草坪边了，守住这第一道防线，绝不能让他们把咱们的家给偷了！"
       ],
       waves: [
-        { t: 5.0, type: "normal", row: 2 },
-        { t: 18.0, type: "normal", row: 2 },
-        { t: 31.0, type: "normal", row: 2 },
-        { t: 35.5, type: "normal", row: 2 },
-        { t: 49.0, type: "flag", row: 2, isHugeWave: true },
-        { t: 51.0, type: "normal", row: 2 },
-        { t: 53.5, type: "normal", row: 2 },
-        { t: 56.2, type: "normal", row: 2 }
+        { t: 10.0, type: "normal", row: 2 },
+        { t: 26.0, type: "normal", row: 2 },
+        { t: 41.0, type: "normal", row: 2 },
+        { t: 50.0, type: "normal", row: 2 },
+        { t: 66.0, type: "flag", row: 2, isHugeWave: true },
+        { t: 68.0, type: "normal", row: 2 },
+        { t: 70.5, type: "normal", row: 2 },
+        { t: 73.2, type: "normal", row: 2 }
       ]
     },
     "1-2": {
@@ -90,27 +107,30 @@
       startTrophies: 100,
       deck: ["uzi", "knight"],
       daveLines: [
-        "兄弟们！第二关草坪扩成三路了！【Uzi】带着奖杯来充当向日葵了，只要 50 经费就能定时产出世界赛奖杯！",
-        "但千万小心新登场的【TheShy 铁男】！他拥有三倍血量和两倍巨锤伤害，还会放 E 技能【断魂一扼】！",
-        "铁男一抬手就会伸出幽冥鬼爪，把远处的选手无伤拉到他面前举锤爆砸！赶紧种 Uzi 攒经费布防吧！"
+        "【第二章 · 铁铠降临】刚击退先锋，天边骤然卷起暗绿色的冥界死雾——前院两侧的篱笆被硬生生震碎，战线瞬间扩成三路！",
+        "迷雾深处传来一阵标志性的爽朗大笑，身披重甲的 TheShy 铁男扛着夜陨巨锤大步逼近，仿佛要把整片草坪都拖进他的“单挑领域”！",
+        "就在全队经费见底的绝境时刻，那个男人穿着黑金战袍捧着奖杯走上了后排——Uzi 笑着回头：“别急，经济交给我来补，今天在草坪上亲自给你们发个够！”"
       ],
       waves: [
-        { t: 8.0, type: "normal", row: 2 },
-        { t: 20.0, type: "normal", row: 1 },
-        { t: 31.0, type: "normal", row: 3 },
-        { t: 41.0, type: "normal", row: 1 },
-        { t: 48.0, type: "morde", row: 2 },
-        { t: 56.0, type: "normal", row: 3 },
-        { t: 65.0, type: "normal", row: 2 },
-        { t: 70.0, type: "morde", row: 1 },
-        { t: 76.0, type: "normal", row: 3 },
-        { t: 90.0, type: "flag", row: 2, isHugeWave: true },
-        { t: 92.0, type: "normal", row: 1 },
-        { t: 93.5, type: "morde", row: 3 },
-        { t: 95.5, type: "normal", row: 2 },
-        { t: 98.0, type: "morde", row: 1 },
-        { t: 100.5, type: "normal", row: 3 },
-        { t: 103.0, type: "normal", row: 2 }
+        // Early farming window: calm PvZ pacing so Uzi economy develops comfortably
+        { t: 15.0, type: "normal", row: 2 },
+        { t: 33.0, type: "normal", row: 1 },
+        { t: 49.0, type: "normal", row: 3 },
+        { t: 63.0, type: "normal", row: 1 },
+        // Mid-game ramp: elites enter steadily
+        { t: 76.0, type: "morde", row: 2 },
+        { t: 88.0, type: "normal", row: 3 },
+        { t: 98.0, type: "normal", row: 2 },
+        { t: 106.0, type: "morde", row: 1 },
+        { t: 114.0, type: "normal", row: 3 },
+        // Final Huge Wave climax
+        { t: 129.0, type: "flag", row: 2, isHugeWave: true },
+        { t: 131.0, type: "normal", row: 1 },
+        { t: 132.5, type: "morde", row: 3 },
+        { t: 134.5, type: "normal", row: 2 },
+        { t: 137.0, type: "morde", row: 1 },
+        { t: 139.5, type: "normal", row: 3 },
+        { t: 142.0, type: "normal", row: 2 }
       ]
     },
     "1-3": {
@@ -121,74 +141,123 @@
       startTrophies: 125,
       deck: ["uzi", "bin", "knight"],
       daveLines: [
-        "兄弟们！第三关五路草坪全开，对面姜丝和铁男大军的数量也全面升级了！",
-        "这把咱们迎来了前排重装【钢背兽 Bin】（100经费，冷却为普通选手3倍）！种下后用鼠标【点他一下】就能随时转身切形态！",
-        "【钢背形态】拥有坚果级超强防御；切【健身形态】防御变为普通选手两倍，并打出近战三连拳+抱架缓冲！看准时机切形态抗伤输出！"
+        "【第三章 · 钢背迎敌】五路大门彻底失守！漫山遍野的姜丝与铁男顺着整片前院压了过来，连底线塞恩战车的引擎都在发烫轰鸣！",
+        "危急关头，一道身披白色战袍的孤傲背影大步跨到最前排，背对千军万马亮出背后的“BIN”字，随即猛然转身摆出拳击抱架：“对面人多又怎样？这把上路我来扛！”",
+        "太硬了兄弟们！钢背兽亲自顶在最前面给全队兜底，咱们五路全开，跟对面打一场堂堂正正的决胜团！"
       ],
       waves: [
-        { t: 9.0, type: "normal", row: 2 },
-        { t: 21.0, type: "normal", row: 0 },
-        { t: 31.0, type: "normal", row: 4 },
-        { t: 40.0, type: "normal", row: 1 },
-        { t: 46.0, type: "normal", row: 3 },
-        { t: 53.0, type: "morde", row: 2 },
-        { t: 60.0, type: "normal", row: 0 },
-        { t: 65.0, type: "normal", row: 4 },
-        { t: 72.0, type: "morde", row: 1 },
+        // Early farming phase (0-76s): generous spacing to build Uzi economy & first defenders
+        { t: 16.0, type: "normal", row: 2 },
+        { t: 34.0, type: "normal", row: 0 },
+        { t: 50.0, type: "normal", row: 4 },
+        { t: 64.0, type: "normal", row: 1 },
         { t: 76.0, type: "normal", row: 3 },
-        { t: 82.0, type: "normal", row: 2 },
-        { t: 88.0, type: "morde", row: 4 },
-        { t: 93.0, type: "normal", row: 0 },
-        { t: 97.0, type: "normal", row: 1 },
+        // Mid-game escalation
+        { t: 88.0, type: "morde", row: 2 },
+        { t: 99.0, type: "normal", row: 0 },
+        { t: 107.0, type: "normal", row: 4 },
+        { t: 116.0, type: "morde", row: 1 },
+        { t: 123.0, type: "normal", row: 3 },
+        { t: 130.0, type: "normal", row: 2 },
+        { t: 137.0, type: "morde", row: 4 },
+        { t: 143.0, type: "normal", row: 0 },
+        { t: 148.0, type: "normal", row: 1 },
         // Grand 5-Lane Final Huge Wave!
-        { t: 110.0, type: "flag", row: 2, isHugeWave: true },
-        { t: 111.5, type: "normal", row: 0 },
-        { t: 113.0, type: "morde", row: 3 },
-        { t: 114.5, type: "normal", row: 4 },
-        { t: 116.5, type: "morde", row: 1 },
-        { t: 118.5, type: "normal", row: 2 },
-        { t: 120.5, type: "normal", row: 0 },
-        { t: 122.5, type: "morde", row: 4 },
-        { t: 124.5, type: "normal", row: 3 },
-        { t: 126.5, type: "normal", row: 1 }
+        { t: 163.0, type: "flag", row: 2, isHugeWave: true },
+        { t: 164.5, type: "normal", row: 0 },
+        { t: 166.0, type: "morde", row: 3 },
+        { t: 167.5, type: "normal", row: 4 },
+        { t: 169.5, type: "morde", row: 1 },
+        { t: 171.5, type: "normal", row: 2 },
+        { t: 173.5, type: "normal", row: 0 },
+        { t: 175.5, type: "morde", row: 4 },
+        { t: 177.5, type: "normal", row: 3 },
+        { t: 179.5, type: "normal", row: 1 }
       ]
     },
     "1-4": {
       id: "1-4",
-      nextId: null,
+      nextId: "1-5",
       bgKey: "bg_day_full",
       activeRows: [0, 1, 2, 3, 4],
       startTrophies: 150,
       deck: ["uzi", "bin", "knight", "jkl"],
       daveLines: [
-        "兄弟们！第四关终极重装BOSS【TheShy 塞恩】杀到前院了！他拥有普通姜丝 5 倍的恐怖血量，倒下后仅需 1 秒就能浴血复活成满血普通姜丝血量、双倍移速攻速的狂暴战神！",
-        "好在咱们的【哥哥 JackeyLove】（225经费）拿麦上场开唱了！哥哥拥有上中下三路超广音域，攻速高达普通选手的 3 倍！",
-        "更绝的是哥哥每次音符命中都有 1% 概率触发【魅惑】，而且上中下三路只要有多路来怪，哥哥就会同时向多路齐发五线谱音符！快放哥哥开演唱会吧！"
+        "【第四章 · 歌神战塞恩】决战夜降临！大地剧烈震颤——胸口燃烧着猩红熔炉的 TheShy 塞恩扛着骷髅巨斧踏碎马路而来，哪怕倒下也要化作狂暴亡灵再战一回合！",
+        "就在防线摇摇欲坠之际，一道舞台追光灯猛地打在草坪中央，TES 队服的哥哥 JackeyLove 缓缓举起麦克风，嘴角一扬：“打架哪有开演唱会带劲？今天给对面来首《Uptown Funk》！”",
+        "全明星阵容终于齐聚前院！歌神开麦、钢背顶前、狂小狗爆经济、左手暗影收割——兄弟们，守住这最终之战，把奖杯永远留在家里！"
       ],
       waves: [
-        { t: 8.5, type: "normal", row: 2 },
-        { t: 19.0, type: "normal", row: 1 },
-        { t: 28.0, type: "normal", row: 3 },
-        { t: 37.0, type: "normal", row: 0 },
-        { t: 44.0, type: "sion", row: 2 },
-        { t: 54.0, type: "normal", row: 4 },
-        { t: 61.0, type: "morde", row: 1 },
-        { t: 68.0, type: "normal", row: 3 },
-        { t: 74.0, type: "sion", row: 3 },
-        { t: 81.0, type: "normal", row: 0 },
-        { t: 87.0, type: "morde", row: 4 },
-        { t: 94.0, type: "normal", row: 2 },
-        { t: 100.0, type: "sion", row: 1 },
+        // Early farming phase (0-66s): plenty of room to plant Uzis & save for 300-cost JackeyLove!
+        { t: 16.0, type: "normal", row: 2 },
+        { t: 35.0, type: "normal", row: 1 },
+        { t: 51.0, type: "normal", row: 3 },
+        { t: 65.0, type: "normal", row: 0 },
+        // Mid-game ramp: Sion & Mordekaiser appear at measured pace
+        { t: 79.0, type: "sion", row: 2 },
+        { t: 93.0, type: "normal", row: 4 },
+        { t: 103.0, type: "morde", row: 1 },
+        { t: 113.0, type: "normal", row: 3 },
+        { t: 121.0, type: "sion", row: 3 },
+        { t: 130.0, type: "normal", row: 0 },
+        { t: 138.0, type: "morde", row: 4 },
+        { t: 146.0, type: "normal", row: 2 },
+        { t: 153.0, type: "sion", row: 1 },
         // Grand Stage 1-4 Final Huge Wave!
-        { t: 114.0, type: "flag", row: 2, isHugeWave: true },
-        { t: 115.5, type: "sion", row: 2 },
-        { t: 117.5, type: "morde", row: 0 },
-        { t: 119.5, type: "normal", row: 3 },
-        { t: 121.5, type: "sion", row: 4 },
-        { t: 123.5, type: "normal", row: 1 },
-        { t: 125.5, type: "morde", row: 3 },
-        { t: 127.5, type: "normal", row: 0 },
-        { t: 129.5, type: "normal", row: 4 }
+        { t: 169.0, type: "flag", row: 2, isHugeWave: true },
+        { t: 170.5, type: "sion", row: 2 },
+        { t: 172.5, type: "morde", row: 0 },
+        { t: 174.5, type: "normal", row: 3 },
+        { t: 176.5, type: "sion", row: 4 },
+        { t: 178.5, type: "normal", row: 1 },
+        { t: 180.5, type: "morde", row: 3 },
+        { t: 182.5, type: "normal", row: 0 },
+        { t: 184.5, type: "normal", row: 4 }
+      ]
+    },
+    "1-5": {
+      id: "1-5",
+      nextId: null,
+      bgKey: "bg_day_full",
+      activeRows: [0, 1, 2, 3, 4],
+      startTrophies: 175,
+      deck: ["uzi", "bin", "knight", "jkl", "creme"],
+      daveLines: [
+        "【第五章 · 封尘绝念斩】警报拉满！塞恩亡灵军团与铁男重装先锋在五条战线上同时总攻，猩红熔炉与冥界黑雾几乎吞没了整座前院！",
+        "紧要关头，一缕悠扬的小提琴弦音划破夜空——身披 TES 战袍的小奶油 Creme 缓步踏入草坪，琴弓轻颤间化作猩红与寒钢双刃：“这把中路我来接管，等他们站成一排，直接 E+R 封尘绝念斩清场！”",
+        "五虎全员集结！记住小奶油平时蓄锋不出手，看准哪一路压力最大直接点击他释放绝念斩，一刀清穿整路姜丝，拿下总决赛终极荣耀！"
+      ],
+      waves: [
+        // Early farming phase (0-65s): calm opening so 5-hero economy can come online smoothly!
+        { t: 16.0, type: "normal", row: 2 },
+        { t: 34.0, type: "normal", row: 0 },
+        { t: 50.0, type: "normal", row: 4 },
+        { t: 64.0, type: "normal", row: 1 },
+        // Mid-game progressive ramp (78s-165s): steady escalating pressure, never early-rush
+        { t: 78.0, type: "morde", row: 3 },
+        { t: 92.0, type: "sion", row: 2 },
+        { t: 104.0, type: "normal", row: 0 },
+        { t: 112.0, type: "morde", row: 2 },
+        { t: 122.0, type: "sion", row: 4 },
+        { t: 131.0, type: "normal", row: 1 },
+        { t: 138.0, type: "morde", row: 0 },
+        { t: 146.0, type: "sion", row: 1 },
+        { t: 153.0, type: "normal", row: 3 },
+        { t: 159.0, type: "morde", row: 4 },
+        { t: 165.0, type: "sion", row: 3 },
+        { t: 171.0, type: "normal", row: 2 },
+        // Grand Stage 1-5 Ultimate Final Huge Wave! (Sharp, exciting climax contrast!)
+        { t: 187.0, type: "flag", row: 2, isHugeWave: true },
+        { t: 188.5, type: "sion", row: 2 },
+        { t: 190.0, type: "morde", row: 2 },
+        { t: 191.5, type: "sion", row: 0 },
+        { t: 193.0, type: "normal", row: 1 },
+        { t: 194.5, type: "morde", row: 3 },
+        { t: 196.0, type: "sion", row: 4 },
+        { t: 197.5, type: "morde", row: 1 },
+        { t: 199.0, type: "normal", row: 0 },
+        { t: 200.5, type: "sion", row: 3 },
+        { t: 202.0, type: "normal", row: 4 }
       ]
     }
   };
@@ -308,19 +377,144 @@
     return audioCfg.sfxVol / 80;
   }
 
-  // WebAudio + Extracted Audio Players
+  // ==================== Studio-Grade WebAudio SFX Engine (v0.4.8) ====================
+  // Architecture: Per-voice Panning + Pre-baked Pink/Brown/White Noise + 2-Op FM Synth
+  // + Soft-Clipper Saturation + Procedural Stereo Studio Reverb + Warmth EQ + Dynamics Limiter
   let audioCtx = null;
   let sfxMasterGain = null;
+  let sfxDryBus = null;
+  let sfxReverbBus = null;
+  let sfxEQ = null;
+  let sfxComp = null;
+  let noiseBuffers = null;
+  let driveCurves = {};
+  const sfxCooldowns = Object.create(null);
+  let trophyComboCount = 0;
+  let trophyComboLastMs = 0;
   const activeSfxEls = new Set();
+
+  function buildNoiseBuffers(ctx) {
+    const sr = ctx.sampleRate;
+    const len = Math.floor(sr * 2.0);
+    const white = ctx.createBuffer(1, len, sr);
+    const pink = ctx.createBuffer(1, len, sr);
+    const brown = ctx.createBuffer(1, len, sr);
+    const w = white.getChannelData(0);
+    const p = pink.getChannelData(0);
+    const b = brown.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    let lastBrown = 0;
+    for (let i = 0; i < len; i++) {
+      const rnd = Math.random() * 2 - 1;
+      w[i] = rnd;
+      // Paul Kellet's refined pink noise filter
+      b0 = 0.99886 * b0 + rnd * 0.0555179;
+      b1 = 0.99332 * b1 + rnd * 0.0750759;
+      b2 = 0.96900 * b2 + rnd * 0.1538520;
+      b3 = 0.86650 * b3 + rnd * 0.3104856;
+      b4 = 0.55000 * b4 + rnd * 0.5329522;
+      b5 = -0.7616 * b5 - rnd * 0.0168980;
+      p[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + rnd * 0.5362) * 0.11;
+      b6 = rnd * 0.115926;
+      // Warm brown noise for sub-rumble & earth impacts
+      lastBrown = (lastBrown + 0.028 * rnd) / 1.028;
+      b[i] = Math.max(-1, Math.min(1, lastBrown * 3.6));
+    }
+    return { white, pink, brown };
+  }
+
+  function buildStudioReverbIR(ctx, duration = 1.35, decay = 3.2) {
+    const sr = ctx.sampleRate;
+    const len = Math.floor(sr * duration);
+    const ir = ctx.createBuffer(2, len, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = ir.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        // Soft pre-delay & early reflection envelope + smooth exponential tail
+        const env = (i < sr * 0.014 ? (i / (sr * 0.014)) * 0.65 : 1.0) * Math.pow(1 - t, decay);
+        const raw = (Math.random() * 2 - 1) * env;
+        // One-pole lowpass damping for silky concert-hall warmth
+        lp = lp * 0.72 + raw * 0.28;
+        data[i] = lp;
+      }
+      // Subtle stereo early reflection taps
+      const taps = ch === 0 ? [0.018, 0.034, 0.059] : [0.023, 0.041, 0.068];
+      taps.forEach((sec, idx) => {
+        const pos = Math.floor(sec * sr);
+        if (pos < len) data[pos] += (0.28 - idx * 0.07) * (ch === 0 ? 1 : -1);
+      });
+    }
+    return ir;
+  }
+
+  function getDriveCurve(amount) {
+    const key = Math.round(amount * 10);
+    if (driveCurves[key]) return driveCurves[key];
+    const n = 512;
+    const curve = new Float32Array(n);
+    const k = Math.max(1, amount);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = ((Math.PI + k) * x) / (Math.PI + k * Math.abs(x));
+    }
+    driveCurves[key] = curve;
+    return curve;
+  }
 
   function ensureAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) {
         audioCtx = new AC();
+        noiseBuffers = buildNoiseBuffers(audioCtx);
+
+        // Master Warmth EQ (tames harsh digital 3.2kHz edge, adds crisp presence)
+        const lowShelf = audioCtx.createBiquadFilter();
+        lowShelf.type = "lowshelf";
+        lowShelf.frequency.value = 115;
+        lowShelf.gain.value = 2.0;
+
+        const harshTamer = audioCtx.createBiquadFilter();
+        harshTamer.type = "peaking";
+        harshTamer.frequency.value = 3150;
+        harshTamer.Q.value = 1.1;
+        harshTamer.gain.value = -2.4;
+
+        // Studio Dynamics Compressor / Soft Limiter (prevents multi-hit clipping!)
+        sfxComp = audioCtx.createDynamicsCompressor();
+        sfxComp.threshold.value = -13;
+        sfxComp.knee.value = 16;
+        sfxComp.ratio.value = 5.5;
+        sfxComp.attack.value = 0.003;
+        sfxComp.release.value = 0.13;
+
         sfxMasterGain = audioCtx.createGain();
         sfxMasterGain.gain.value = effectiveSfxMultiplier();
+
+        // Dry Bus
+        sfxDryBus = audioCtx.createGain();
+        sfxDryBus.gain.value = 1.0;
+        sfxDryBus.connect(lowShelf);
+
+        // Stereo Hall Reverb Send Bus
+        sfxReverbBus = audioCtx.createGain();
+        sfxReverbBus.gain.value = 0.42;
+        const conv = audioCtx.createConvolver();
+        conv.buffer = buildStudioReverbIR(audioCtx, 1.35, 3.3);
+        const revLp = audioCtx.createBiquadFilter();
+        revLp.type = "lowpass";
+        revLp.frequency.value = 3600;
+        sfxReverbBus.connect(conv);
+        conv.connect(revLp);
+        revLp.connect(lowShelf);
+
+        lowShelf.connect(harshTamer);
+        harshTamer.connect(sfxComp);
+        sfxComp.connect(sfxMasterGain);
         sfxMasterGain.connect(audioCtx.destination);
+        sfxEQ = lowShelf;
       }
     }
     if (audioCtx && audioCtx.state === "suspended") {
@@ -346,7 +540,7 @@
     }
   }
 
-  // ==================== 背景音乐 BGM（《突然的陀螺》循环播放） ====================
+  // ==================== 背景音乐 BGM（S1~S16 世界赛全主题曲特征融合 · PvZ 俏皮交响无缝循环版） ====================
   let bgmEl = null;
   let bgmFadeTimer = null;
 
@@ -470,231 +664,645 @@
     }
   }
 
-  function playTone(freq, type, dur, vol = 0.12, slideTo = null, delay = 0) {
-    if (!audioCtx || effectiveSfxMultiplier() <= 0.001) return;
-    const t0 = audioCtx.currentTime + delay;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t0);
-    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
-    gain.gain.setValueAtTime(0.001, t0);
-    gain.gain.linearRampToValueAtTime(vol, t0 + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    osc.connect(gain);
-    gain.connect(sfxMasterGain || audioCtx.destination);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
-  }
-
-  function playNoise(dur, vol = 0.12, filterFreq = 1000, filterType = "bandpass", q = 1.2, delay = 0) {
-    if (!audioCtx || effectiveSfxMultiplier() <= 0.001) return;
-    const len = Math.max(64, Math.floor(audioCtx.sampleRate * dur));
-    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = filterType;
-    filter.frequency.value = filterFreq;
-    filter.Q.value = q;
-    const gain = audioCtx.createGain();
-    const t0 = audioCtx.currentTime + delay;
-    gain.gain.setValueAtTime(0.001, t0);
-    gain.gain.linearRampToValueAtTime(vol, t0 + 0.006);
-    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    src.connect(filter);
-    filter.connect(gain);
-    gain.connect(sfxMasterGain || audioCtx.destination);
-    src.start(t0);
-  }
-
-  function jitterPitch(base, pct = 0.07) {
+  function jitterPitch(base, pct = 0.06) {
     return base * (1 + (Math.random() * 2 - 1) * pct);
   }
 
+  function worldPan(worldX) {
+    if (typeof worldX !== "number" || !isFinite(worldX)) return 0;
+    const width = (canvas && canvas.width) || 1376;
+    return Math.max(-0.68, Math.min(0.68, ((worldX / width) * 2 - 1) * 0.72));
+  }
+
+  function canTriggerSfx(tag, minGapMs) {
+    const now = performance.now();
+    const prev = sfxCooldowns[tag] || 0;
+    if (now - prev < minGapMs) return false;
+    sfxCooldowns[tag] = now;
+    return true;
+  }
+
+  function routeVoice(node, pan = 0, reverb = 0) {
+    let out = node;
+    if (pan !== 0 && audioCtx.createStereoPanner) {
+      const p = audioCtx.createStereoPanner();
+      p.pan.value = Math.max(-0.85, Math.min(0.85, pan));
+      out.connect(p);
+      out = p;
+    }
+    out.connect(sfxDryBus || sfxMasterGain || audioCtx.destination);
+    if (reverb > 0.005 && sfxReverbBus) {
+      const send = audioCtx.createGain();
+      send.gain.value = reverb;
+      out.connect(send);
+      send.connect(sfxReverbBus);
+    }
+  }
+
+  // Filtered, optionally saturated oscillator voice with smooth ADSR & filter sweep
+  function synthTone(opts) {
+    if (!audioCtx || effectiveSfxMultiplier() <= 0.001) return;
+    try {
+      const {
+        freq = 440,
+        endFreq = null,
+        type = "sine",
+        dur = 0.14,
+        vol = 0.12,
+        attack = 0.008,
+        delay = 0,
+        filterFreq = null,
+        filterEnd = null,
+        filterType = "lowpass",
+        q = 1.0,
+        pan = 0,
+        reverb = 0,
+        drive = 0,
+        detune = 0
+      } = opts;
+      const t0 = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      osc.type = type;
+      osc.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (detune) osc.detune.setValueAtTime(detune, t0);
+      if (endFreq !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(18, endFreq), t0 + dur);
+      }
+
+      let chain = osc;
+      if (drive > 0) {
+        const shaper = audioCtx.createWaveShaper();
+        shaper.curve = getDriveCurve(drive);
+        shaper.oversample = "2x";
+        chain.connect(shaper);
+        chain = shaper;
+      }
+      if (filterFreq !== null) {
+        const flt = audioCtx.createBiquadFilter();
+        flt.type = filterType;
+        flt.frequency.setValueAtTime(Math.max(30, filterFreq), t0);
+        if (filterEnd !== null) {
+          flt.frequency.exponentialRampToValueAtTime(Math.max(30, filterEnd), t0 + dur);
+        }
+        flt.Q.value = q;
+        chain.connect(flt);
+        chain = flt;
+      }
+
+      const gain = audioCtx.createGain();
+      const atk = Math.min(attack, dur * 0.45);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(Math.max(0.0002, vol), t0 + atk);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      chain.connect(gain);
+      routeVoice(gain, pan, reverb);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (_) {}
+  }
+
+  // True 2-Operator FM Synthesizer (bells, Rhodes/celesta, steel parries, katana shings)
+  function synthFM(opts) {
+    if (!audioCtx || effectiveSfxMultiplier() <= 0.001) return;
+    try {
+      const {
+        carrier = 660,
+        carrierEnd = null,
+        ratio = 2.0,
+        modIndex = 2.0,
+        modDecay = null,
+        dur = 0.25,
+        vol = 0.11,
+        attack = 0.005,
+        delay = 0,
+        filterFreq = null,
+        pan = 0,
+        reverb = 0.22
+      } = opts;
+      const t0 = audioCtx.currentTime + delay;
+      const car = audioCtx.createOscillator();
+      const mod = audioCtx.createOscillator();
+      const modGain = audioCtx.createGain();
+      const outGain = audioCtx.createGain();
+
+      car.type = "sine";
+      mod.type = "sine";
+      car.frequency.setValueAtTime(Math.max(20, carrier), t0);
+      if (carrierEnd !== null) {
+        car.frequency.exponentialRampToValueAtTime(Math.max(20, carrierEnd), t0 + dur);
+      }
+      mod.frequency.setValueAtTime(Math.max(20, carrier * ratio), t0);
+
+      const modDepth = carrier * modIndex;
+      const mDec = modDecay !== null ? modDecay : dur * 0.55;
+      modGain.gain.setValueAtTime(Math.max(0.1, modDepth), t0);
+      modGain.gain.exponentialRampToValueAtTime(0.1, t0 + Math.max(0.015, mDec));
+
+      const atk = Math.min(attack, dur * 0.4);
+      outGain.gain.setValueAtTime(0.0001, t0);
+      outGain.gain.linearRampToValueAtTime(Math.max(0.0002, vol), t0 + atk);
+      outGain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      mod.connect(modGain);
+      modGain.connect(car.frequency);
+
+      let chain = car;
+      if (filterFreq !== null) {
+        const flt = audioCtx.createBiquadFilter();
+        flt.type = "lowpass";
+        flt.frequency.setValueAtTime(filterFreq, t0);
+        chain.connect(flt);
+        chain = flt;
+      }
+      chain.connect(outGain);
+      routeVoice(outGain, pan, reverb);
+
+      mod.start(t0);
+      car.start(t0);
+      mod.stop(t0 + dur + 0.03);
+      car.stop(t0 + dur + 0.03);
+    } catch (_) {}
+  }
+
+  // Pre-baked Pink / Brown / White Noise with sweeping filter & stereo reverb
+  function synthNoise(opts) {
+    if (!audioCtx || !noiseBuffers || effectiveSfxMultiplier() <= 0.001) return;
+    try {
+      const {
+        color = "pink",
+        dur = 0.12,
+        vol = 0.12,
+        attack = 0.005,
+        delay = 0,
+        filterFreq = 1200,
+        filterEnd = null,
+        filterType = "bandpass",
+        q = 1.2,
+        pan = 0,
+        reverb = 0
+      } = opts;
+      const buf = noiseBuffers[color] || noiseBuffers.pink;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+
+      const flt = audioCtx.createBiquadFilter();
+      flt.type = filterType;
+      const t0 = audioCtx.currentTime + delay;
+      flt.frequency.setValueAtTime(Math.max(30, filterFreq), t0);
+      if (filterEnd !== null) {
+        flt.frequency.exponentialRampToValueAtTime(Math.max(30, filterEnd), t0 + dur);
+      }
+      flt.Q.value = q;
+
+      const gain = audioCtx.createGain();
+      const atk = Math.min(attack, dur * 0.45);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(Math.max(0.0002, vol), t0 + atk);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      src.connect(flt);
+      flt.connect(gain);
+      routeVoice(gain, pan, reverb);
+
+      const offset = Math.random() * Math.max(0.1, buf.duration - dur - 0.05);
+      src.start(t0, offset);
+      src.stop(t0 + dur + 0.02);
+    } catch (_) {}
+  }
+
+  // Waveshaped Sub-Bass Impact / Drop
+  function synthSubDrop(startFreq, endFreq, dur, vol, delay = 0, drive = 4.5, pan = 0) {
+    synthTone({
+      freq: startFreq,
+      endFreq,
+      type: "sine",
+      dur,
+      vol,
+      attack: 0.004,
+      delay,
+      filterFreq: 340,
+      filterEnd: 95,
+      drive,
+      pan,
+      reverb: 0.08
+    });
+  }
+
+  // Musical chord progression for JackeyLove's concert singing (D Major 9 / Bm11)
+  const JKL_CONCERT_NOTES = [
+    587.33, // D5
+    739.99, // F#5
+    880.00, // A5
+    987.77, // B5
+    1108.73, // C#6
+    880.00, // A5
+    739.99, // F#5
+    1318.51 // E6
+  ];
+
   const SFX = {
+    // 1. Riot Hextech UI Tactile Click (brass detent + glass micro-harmonic)
     hexClick() {
       ensureAudio();
-      playTone(680, "sine", 0.06, 0.09, 980, 0);
-      playTone(1360, "triangle", 0.08, 0.055, 1620, 0.015);
-      playNoise(0.025, 0.045, 3200, "highpass", 1.0, 0);
+      if (!canTriggerSfx("hexClick", 35)) return;
+      synthNoise({ color: "pink", dur: 0.022, vol: 0.065, attack: 0.002, filterFreq: 3400, filterEnd: 1600, filterType: "bandpass", q: 1.8, reverb: 0.12 });
+      synthFM({ carrier: jitterPitch(1180, 0.02), ratio: 2.0, modIndex: 1.1, modDecay: 0.025, dur: 0.068, vol: 0.065, attack: 0.002, reverb: 0.18 });
+      synthTone({ freq: 260, endFreq: 145, type: "sine", dur: 0.042, vol: 0.07, attack: 0.002 });
     },
+
+    // 2. 水晶哥 / 姿态 Expressive Vocal Formant Gibberish
     daveTalk() {
       ensureAudio();
-      [260, 345, 295, 420].forEach((n, i) => {
-        const f = jitterPitch(n, 0.09);
-        playTone(f, "triangle", 0.075, 0.085, f * 1.14, i * 0.065);
-        playTone(f * 2, "sine", 0.05, 0.03, null, i * 0.065);
+      if (!canTriggerSfx("daveTalk", 120)) return;
+      const syllables = [215, 278, 242, 315];
+      syllables.forEach((base, i) => {
+        const f = jitterPitch(base, 0.08);
+        const d = i * 0.068;
+        synthTone({
+          freq: f,
+          endFreq: f * (i % 2 === 0 ? 1.16 : 0.92),
+          type: "sawtooth",
+          dur: 0.072,
+          vol: 0.072,
+          attack: 0.012,
+          delay: d,
+          filterFreq: 680 + i * 160,
+          filterEnd: 1250 - i * 90,
+          filterType: "bandpass",
+          q: 2.6,
+          reverb: 0.14
+        });
       });
     },
+
+    // 3. Ready / Set / Plant! Orchestral Marimba & Worlds Brass Chime
     readyTick(high) {
       ensureAudio();
-      playTone(high ? 587.33 : 392.0, "triangle", high ? 0.36 : 0.18, 0.14);
-      playTone(high ? 880.0 : 587.33, "sine", high ? 0.34 : 0.14, 0.09, null, 0.02);
-      if (high) playTone(1174.66, "sine", 0.38, 0.07, null, 0.045);
-    },
-    collectTrophy() {
-      ensureAudio();
-      const base = jitterPitch(659.25, 0.03);
-      playTone(base, "sine", 0.14, 0.13, base * 1.02, 0);
-      playTone(base * 1.5, "sine", 0.24, 0.14, null, 0.048);
-      playTone(base * 2.0, "triangle", 0.20, 0.06, null, 0.075);
-    },
-    spawnSunCup() {
-      ensureAudio();
-      playTone(523.25, "sine", 0.13, 0.09, 783.99, 0);
-      playTone(1046.5, "triangle", 0.16, 0.05, 1318.5, 0.035);
-    },
-    plant() {
-      ensureAudio();
-      // Earthy turf thud + crisp leaf rustle
-      playTone(jitterPitch(155, 0.08), "sine", 0.11, 0.20, 58, 0);
-      playNoise(0.085, 0.14, 480, "lowpass", 1.0, 0);
-      playNoise(0.07, 0.07, 1900, "bandpass", 1.8, 0.02);
-    },
-    shootBaby() {
-      ensureAudio();
-      // PopCap organic pop-thwip launch
-      const f = jitterPitch(440, 0.08);
-      playTone(f, "sine", 0.095, 0.10, f * 1.48, 0);
-      playTone(f * 0.5, "triangle", 0.06, 0.06, f * 0.35, 0);
-      playNoise(0.045, 0.055, 1600, "bandpass", 1.5, 0);
-    },
-    smokeShroud() {
-      ensureAudio();
-      playNoise(0.28, 0.14, 760, "bandpass", 0.8, 0);
-      playNoise(0.18, 0.08, 2200, "highpass", 0.9, 0.03);
-    },
-    stealthSlash() {
-      ensureAudio();
-      // Razor metallic katana draw + wind slice
-      playNoise(0.15, 0.19, 2900, "bandpass", 1.6, 0);
-      playTone(1480, "sawtooth", 0.14, 0.10, 420, 0);
-      playTone(2240, "sine", 0.12, 0.07, 920, 0.012);
-    },
-    mordeSmash() {
-      ensureAudio();
-      // Colossal iron Nightfall mace impact + metallic ring
-      playTone(125, "sine", 0.28, 0.28, 34, 0);
-      playTone(148, "sawtooth", 0.24, 0.18, 44, 0);
-      playNoise(0.20, 0.24, 620, "lowpass", 1.1, 0);
-      playTone(760, "triangle", 0.14, 0.07, 420, 0.01);
-    },
-    stanceSwitch(toBoxer) {
-      ensureAudio();
-      if (toBoxer) {
-        playTone(440, "triangle", 0.09, 0.13, 660, 0);
-        playTone(880, "sine", 0.15, 0.11, 1174.6, 0.045);
-        playNoise(0.06, 0.06, 2400, "bandpass", 2.0, 0.02);
+      if (!high) {
+        synthFM({ carrier: 440, ratio: 3.0, modIndex: 1.3, modDecay: 0.06, dur: 0.22, vol: 0.13, attack: 0.004, reverb: 0.28 });
+        synthTone({ freq: 220, endFreq: 196, type: "triangle", dur: 0.18, vol: 0.09, filterFreq: 720, reverb: 0.18 });
       } else {
-        playTone(520, "triangle", 0.10, 0.14, 300, 0);
-        playTone(240, "sine", 0.17, 0.17, 160, 0.04);
-        playTone(1180, "sine", 0.11, 0.06, 860, 0.02);
+        // Grand Worlds Launch Chord (D5 + F#5 + A5 + D6)
+        [587.33, 739.99, 880.0, 1174.66].forEach((f, i) => {
+          synthFM({ carrier: f, ratio: 2.0, modIndex: 1.8, modDecay: 0.16, dur: 0.52, vol: 0.095 - i * 0.012, attack: 0.006, delay: i * 0.018, pan: (i - 1.5) * 0.24, reverb: 0.44 });
+        });
+        synthSubDrop(146.83, 73.42, 0.34, 0.16, 0, 2.5, 0);
       }
     },
-    armorClang() {
+
+    // 4. Golden Summoner's Cup Pickup (Combo-Pitch FM Crystal Bell + Hall Shimmer)
+    collectTrophy(x = null) {
       ensureAudio();
-      // Authentic steel shield / anvil clang with inharmonic metallic partials
-      const base = jitterPitch(920, 0.06);
-      playTone(base, "triangle", 0.14, 0.10, base * 0.88, 0);
-      playTone(base * 1.61, "sine", 0.12, 0.075, base * 1.54, 0.005);
-      playTone(base * 2.54, "sine", 0.09, 0.045, null, 0.008);
-      playNoise(0.04, 0.09, 2800, "highpass", 1.4, 0);
+      const now = performance.now();
+      if (now - trophyComboLastMs < 1450) {
+        trophyComboCount = Math.min(6, trophyComboCount + 1);
+      } else {
+        trophyComboCount = 0;
+      }
+      trophyComboLastMs = now;
+      const semitoneBoost = Math.pow(2, trophyComboCount / 12);
+      const base = 659.25 * semitoneBoost;
+      const pan = worldPan(x);
+
+      synthFM({ carrier: base, ratio: 2.756, modIndex: 1.6, modDecay: 0.12, dur: 0.28, vol: 0.115, attack: 0.003, pan, reverb: 0.38 });
+      synthFM({ carrier: base * 1.498, ratio: 2.0, modIndex: 1.2, modDecay: 0.16, dur: 0.38, vol: 0.12, attack: 0.004, delay: 0.052, pan: pan * 0.8 + 0.12, reverb: 0.45 });
+      synthTone({ freq: base * 2.0, type: "sine", dur: 0.26, vol: 0.045, attack: 0.01, delay: 0.085, pan: pan * 0.8 - 0.12, reverb: 0.5 });
     },
-    boxPunch(heavy) {
+
+    // 5. Uzi Golden Trophy Spawn Bloom
+    spawnSunCup(x = null) {
       ensureAudio();
-      // Meaty boxing glove snap + sub-bass chest thump + heavy air-whoosh
-      const p = jitterPitch(heavy ? 155 : 210, 0.08);
-      playTone(p, "sine", heavy ? 0.22 : 0.11, heavy ? 0.28 : 0.17, heavy ? 40 : 68, 0);
-      playTone(p * 1.2, "triangle", heavy ? 0.16 : 0.08, heavy ? 0.16 : 0.10, heavy ? 52 : 95, 0);
-      playNoise(heavy ? 0.14 : 0.07, heavy ? 0.24 : 0.15, heavy ? 1100 : 1750, "bandpass", 1.1, 0);
-      if (heavy) playNoise(0.06, 0.12, 3400, "highpass", 1.0, 0.01);
+      const pan = worldPan(x);
+      synthFM({ carrier: 587.33, carrierEnd: 659.25, ratio: 2.0, modIndex: 1.1, modDecay: 0.12, dur: 0.24, vol: 0.08, attack: 0.015, pan, reverb: 0.36 });
+      synthFM({ carrier: 1174.66, ratio: 2.0, modIndex: 0.9, modDecay: 0.14, dur: 0.28, vol: 0.055, attack: 0.01, delay: 0.055, pan, reverb: 0.42 });
+      synthNoise({ color: "pink", dur: 0.16, vol: 0.032, attack: 0.02, filterFreq: 2600, filterEnd: 5200, filterType: "bandpass", q: 2.2, pan, reverb: 0.35 });
     },
-    singNote(step) {
+
+    // 6. Organic PopCap Soil Plant + Foliage Rustle
+    plant(x = null) {
       ensureAudio();
-      // Lush crystal-harp / electric-piano concert melody chime
-      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
-      const f = scale[step % scale.length];
-      playTone(f, "sine", 0.22, 0.105, f * 1.008, 0);
-      playTone(f * 2.0, "triangle", 0.15, 0.042, null, 0.012);
-      playTone(f * 3.0, "sine", 0.09, 0.022, null, 0.02);
+      const pan = worldPan(x);
+      // Warm turf thump
+      synthSubDrop(jitterPitch(158, 0.07), 46, 0.12, 0.22, 0, 3.2, pan);
+      // Rich brown-noise dirt press
+      synthNoise({ color: "brown", dur: 0.10, vol: 0.18, attack: 0.004, filterFreq: 540, filterEnd: 160, filterType: "lowpass", q: 1.0, pan, reverb: 0.08 });
+      // Crisp 2-stage leaf rustle
+      synthNoise({ color: "pink", dur: 0.085, vol: 0.075, attack: 0.01, delay: 0.018, filterFreq: 1300, filterEnd: 2900, filterType: "bandpass", q: 1.9, pan, reverb: 0.12 });
     },
-    charmNote() {
+
+    // 7. knight Baby Projectile Launch (Organic PopCap Hollow Tube-Pop)
+    shootBaby(x = null) {
       ensureAudio();
-      [587.33, 739.99, 880.0, 1174.66].forEach((f, i) => {
-        playTone(f, "sine", 0.26, 0.105, f * 1.02, i * 0.038);
+      if (!canTriggerSfx("shootBaby", 45)) return;
+      const pan = worldPan(x);
+      const f = jitterPitch(340, 0.07);
+      synthTone({ freq: f, endFreq: f * 1.62, type: "sine", dur: 0.068, vol: 0.11, attack: 0.003, filterFreq: 1800, pan, reverb: 0.10 });
+      synthTone({ freq: f * 0.65, endFreq: f * 0.36, type: "triangle", dur: 0.052, vol: 0.065, attack: 0.002, filterFreq: 680, pan });
+      synthNoise({ color: "pink", dur: 0.042, vol: 0.052, attack: 0.003, filterFreq: 1850, filterEnd: 950, filterType: "bandpass", q: 2.1, pan });
+    },
+
+    // 8. knight Akali Twilight Smoke Shroud
+    smokeShroud(x = null) {
+      ensureAudio();
+      const pan = worldPan(x);
+      synthSubDrop(135, 52, 0.18, 0.13, 0, 1.8, pan);
+      synthNoise({ color: "pink", dur: 0.34, vol: 0.13, attack: 0.015, filterFreq: 2400, filterEnd: 460, filterType: "bandpass", q: 0.95, pan, reverb: 0.30 });
+      synthNoise({ color: "white", dur: 0.16, vol: 0.045, attack: 0.01, delay: 0.02, filterFreq: 4200, filterEnd: 1600, filterType: "highpass", q: 0.8, pan, reverb: 0.24 });
+    },
+
+    // 9. knight Akali Break-Stealth Katana Slash (Metallic FM Shing + Razor Wind)
+    stealthSlash(x = null) {
+      ensureAudio();
+      const pan = worldPan(x);
+      // Fast wind slice sweep
+      synthNoise({ color: "pink", dur: 0.16, vol: 0.16, attack: 0.004, filterFreq: 1200, filterEnd: 5600, filterType: "bandpass", q: 2.2, pan, reverb: 0.26 });
+      // Razor steel FM ring
+      synthFM({ carrier: jitterPitch(1560, 0.05), carrierEnd: 780, ratio: 2.41, modIndex: 3.6, modDecay: 0.09, dur: 0.22, vol: 0.105, attack: 0.002, pan, reverb: 0.34 });
+      // Assassin impact accent
+      synthSubDrop(190, 58, 0.11, 0.15, 0.01, 3.0, pan);
+    },
+
+    // 10. TheShy Mordekaiser Nightfall Iron Mace Smash
+    mordeSmash(x = null) {
+      ensureAudio();
+      if (!canTriggerSfx("mordeSmash", 85)) return;
+      const pan = worldPan(x);
+      // Colossal sub impact
+      synthSubDrop(118, 27, 0.32, 0.28, 0, 5.5, pan);
+      // Crushing iron earth-rumble
+      synthNoise({ color: "brown", dur: 0.24, vol: 0.24, attack: 0.003, filterFreq: 780, filterEnd: 110, filterType: "lowpass", q: 1.1, pan, reverb: 0.24 });
+      // Forged iron mace FM clang
+      synthFM({ carrier: jitterPitch(295, 0.05), carrierEnd: 240, ratio: 2.76, modIndex: 4.2, modDecay: 0.14, dur: 0.28, vol: 0.11, attack: 0.002, delay: 0.006, filterFreq: 2400, pan, reverb: 0.36 });
+    },
+
+    // 11. Bin Stance Switch (Boxer Ignition vs Steelback Armor Lock)
+    stanceSwitch(toBoxer, x = null) {
+      ensureAudio();
+      const pan = worldPan(x);
+      if (toBoxer) {
+        // Fighting spirit ignition + crisp glove clap
+        synthNoise({ color: "pink", dur: 0.09, vol: 0.11, attack: 0.004, filterFreq: 1100, filterEnd: 3200, filterType: "bandpass", q: 1.5, pan, reverb: 0.18 });
+        synthFM({ carrier: 440, carrierEnd: 659.25, ratio: 2.0, modIndex: 1.5, modDecay: 0.09, dur: 0.16, vol: 0.105, attack: 0.004, pan, reverb: 0.24 });
+        synthFM({ carrier: 880, ratio: 2.0, modIndex: 1.0, modDecay: 0.10, dur: 0.20, vol: 0.08, attack: 0.004, delay: 0.055, pan, reverb: 0.30 });
+      } else {
+        // Heavy mechanical steel shield lock-in
+        synthSubDrop(185, 68, 0.16, 0.19, 0, 3.8, pan);
+        synthFM({ carrier: 460, carrierEnd: 390, ratio: 2.76, modIndex: 3.4, modDecay: 0.11, dur: 0.24, vol: 0.105, attack: 0.002, delay: 0.025, filterFreq: 2800, pan, reverb: 0.30 });
+        synthNoise({ color: "pink", dur: 0.05, vol: 0.075, attack: 0.002, delay: 0.02, filterFreq: 3200, filterType: "highpass", pan });
+      }
+    },
+
+    // 12. Steelback Bin Tempered Steel Shield Parry Clang
+    armorClang(x = null) {
+      ensureAudio();
+      if (!canTriggerSfx("armorClang", 75)) return;
+      const pan = worldPan(x);
+      const base = jitterPitch(860, 0.06);
+      // True FM metallic bell/shield parry (inharmonic ratio 2.756)
+      synthFM({ carrier: base, carrierEnd: base * 0.96, ratio: 2.756, modIndex: 3.8, modDecay: 0.10, dur: 0.24, vol: 0.105, attack: 0.002, filterFreq: 4200, pan, reverb: 0.32 });
+      synthFM({ carrier: base * 1.48, ratio: 1.82, modIndex: 1.9, modDecay: 0.06, dur: 0.14, vol: 0.055, attack: 0.002, delay: 0.004, pan, reverb: 0.28 });
+      // Crisp spark transient
+      synthNoise({ color: "white", dur: 0.032, vol: 0.07, attack: 0.001, filterFreq: 4200, filterEnd: 2200, filterType: "highpass", pan });
+    },
+
+    // 13. Boxer Bin 3-Hit Combo (Meaty Leather Glove Snap + KO Haymaker)
+    boxPunch(heavy, x = null) {
+      ensureAudio();
+      if (!heavy && !canTriggerSfx("boxPunch", 55)) return;
+      const pan = worldPan(x);
+      if (!heavy) {
+        // Snappy jab: quick air-whoosh + tight chest thump + leather crack
+        synthSubDrop(jitterPitch(175, 0.07), 56, 0.105, 0.19, 0, 3.6, pan);
+        synthNoise({ color: "pink", dur: 0.068, vol: 0.145, attack: 0.003, filterFreq: jitterPitch(2150, 0.10), filterEnd: 780, filterType: "bandpass", q: 1.35, pan, reverb: 0.12 });
+        synthTone({ freq: jitterPitch(310, 0.08), endFreq: 110, type: "triangle", dur: 0.06, vol: 0.09, attack: 0.002, filterFreq: 950, pan });
+      } else {
+        // 3rd-hit KO Haymaker: massive waveshaped bass boom + whip crack + shockwave tail
+        synthSubDrop(142, 32, 0.26, 0.30, 0, 6.2, pan);
+        synthNoise({ color: "pink", dur: 0.15, vol: 0.22, attack: 0.002, filterFreq: 1650, filterEnd: 320, filterType: "bandpass", q: 1.0, pan, reverb: 0.26 });
+        synthNoise({ color: "white", dur: 0.055, vol: 0.11, attack: 0.001, delay: 0.005, filterFreq: 3600, filterEnd: 1800, filterType: "highpass", pan, reverb: 0.22 });
+        synthFM({ carrier: 240, carrierEnd: 92, ratio: 1.5, modIndex: 2.2, modDecay: 0.08, dur: 0.16, vol: 0.11, attack: 0.002, pan, reverb: 0.18 });
+      }
+    },
+
+    // 14. JackeyLove Concert Singing Note (Lush FM Rhodes / Celesta + Stereo Hall Reverb)
+    singNote(step, x = null) {
+      ensureAudio();
+      if (!canTriggerSfx("singNote", 68)) return;
+      const pan = worldPan(x);
+      const f = JKL_CONCERT_NOTES[Math.abs(step || 0) % JKL_CONCERT_NOTES.length];
+      // Warm concert electric-piano / celesta body (FM bell attack decaying into lush sine)
+      synthFM({ carrier: f, ratio: 2.0, modIndex: 1.45, modDecay: 0.09, dur: 0.34, vol: 0.095, attack: 0.005, filterFreq: 4400, pan, reverb: 0.42 });
+      // Subtle stereo chorus shimmer voice (+5 cents)
+      synthTone({ freq: f * 2.0, type: "sine", dur: 0.22, vol: 0.026, attack: 0.012, delay: 0.01, detune: 5, pan: pan * 0.7 + 0.14, reverb: 0.48 });
+      // Soft breathy concert vocal air
+      synthNoise({ color: "pink", dur: 0.045, vol: 0.022, attack: 0.006, filterFreq: f * 3.2, filterType: "bandpass", q: 3.0, pan, reverb: 0.35 });
+    },
+
+    // 15. JackeyLove 0.5% Hypno-Charm Conversion (Celestial Stereo Harp Glissando!)
+    charmConvert(x = null) {
+      ensureAudio();
+      const notes = [587.33, 739.99, 880.0, 1108.73, 1318.51, 1479.98, 1760.0];
+      const basePan = worldPan(x) * 0.4;
+      notes.forEach((f, i) => {
+        const p = Math.max(-0.75, Math.min(0.75, basePan + (i - 3) * 0.16));
+        synthFM({
+          carrier: f,
+          ratio: 2.0,
+          modIndex: 1.35,
+          modDecay: 0.11,
+          dur: 0.48,
+          vol: 0.088,
+          attack: 0.004,
+          delay: i * 0.036,
+          pan: p,
+          reverb: 0.54
+        });
       });
+      synthNoise({ color: "pink", dur: 0.32, vol: 0.045, attack: 0.04, filterFreq: 2200, filterEnd: 6200, filterType: "bandpass", q: 1.8, pan: basePan, reverb: 0.52 });
     },
-    charmConvert() {
+
+    // 16. TheShy Sion Phase 1 Colossal Battleaxe Ground Cleave
+    sionAxe(x = null) {
       ensureAudio();
-      // Sparkling major-9th harp glissando!
-      [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
-        playTone(f, "sine", 0.30, 0.11, null, i * 0.036);
-        playTone(f * 2, "triangle", 0.18, 0.035, null, i * 0.036 + 0.01);
+      if (!canTriggerSfx("sionAxe", 95)) return;
+      const pan = worldPan(x);
+      // Seismic sub-drop
+      synthSubDrop(94, 24, 0.38, 0.32, 0, 6.0, pan);
+      // Deep ground-shatter brown noise
+      synthNoise({ color: "brown", dur: 0.30, vol: 0.26, attack: 0.004, filterFreq: 560, filterEnd: 82, filterType: "lowpass", q: 1.0, pan, reverb: 0.28 });
+      // Heavy iron axe blade ring
+      synthFM({ carrier: jitterPitch(210, 0.05), carrierEnd: 155, ratio: 2.68, modIndex: 4.5, modDecay: 0.15, dur: 0.30, vol: 0.10, attack: 0.002, delay: 0.008, filterFreq: 2200, pan, reverb: 0.36 });
+      // Crisp stone/gravel debris spray
+      synthNoise({ color: "pink", dur: 0.12, vol: 0.10, attack: 0.005, delay: 0.015, filterFreq: 2400, filterEnd: 900, filterType: "bandpass", q: 1.6, pan, reverb: 0.22 });
+    },
+
+    // 17. Sion 1.0s Necrotic Resurrection Riser (Cinematic Tension!)
+    sionReviveStart(x = null) {
+      ensureAudio();
+      const pan = worldPan(x);
+      // Twin detuned dark furnace brass/sub swell rising over 0.92s
+      synthTone({ freq: 62, endFreq: 138, type: "sawtooth", dur: 0.92, vol: 0.14, attack: 0.18, filterFreq: 180, filterEnd: 920, filterType: "lowpass", q: 2.2, drive: 3.5, detune: -7, pan, reverb: 0.36 });
+      synthTone({ freq: 62, endFreq: 138, type: "sawtooth", dur: 0.92, vol: 0.14, attack: 0.18, filterFreq: 180, filterEnd: 920, filterType: "lowpass", q: 2.2, drive: 3.5, detune: 7, pan, reverb: 0.36 });
+      // Sweeping necrotic fire breath
+      synthNoise({ color: "pink", dur: 0.88, vol: 0.13, attack: 0.16, filterFreq: 260, filterEnd: 2100, filterType: "bandpass", q: 1.4, pan, reverb: 0.40 });
+    },
+
+    // 18. Sion Phase 2 Berserk Crimson Shockwave Burst
+    sionReviveBurst(x = null) {
+      ensureAudio();
+      const pan = worldPan(x);
+      // Massive shockwave sub-detonation
+      synthSubDrop(108, 25, 0.46, 0.34, 0, 6.8, pan);
+      // Dark brassy war-roar chord
+      [110, 164.81, 220].forEach((f, i) => {
+        synthTone({ freq: f, endFreq: f * 0.82, type: "sawtooth", dur: 0.42, vol: 0.10 - i * 0.015, attack: 0.01, filterFreq: 1450, filterEnd: 260, filterType: "lowpass", q: 1.6, drive: 4.0, detune: (i - 1) * 9, pan, reverb: 0.44 });
       });
+      // Crimson ember crackle tail
+      synthNoise({ color: "pink", dur: 0.34, vol: 0.22, attack: 0.005, filterFreq: 1400, filterEnd: 280, filterType: "bandpass", q: 0.9, pan, reverb: 0.38 });
     },
-    sionAxe() {
+
+    // 19. Juicy Organic PopCap Impact Splat (Throttled & Fatigue-Free)
+    splat(heavy, x = null) {
       ensureAudio();
-      // Seismic colossal battleaxe ground cleave
-      playTone(96, "sine", 0.34, 0.30, 28, 0);
-      playTone(124, "sawtooth", 0.28, 0.20, 36, 0);
-      playNoise(0.24, 0.26, 480, "lowpass", 1.0, 0);
-      playNoise(0.10, 0.12, 2200, "bandpass", 1.8, 0.01);
+      if (!canTriggerSfx("splat", heavy ? 35 : 48)) return;
+      const pan = worldPan(x);
+      const f = jitterPitch(heavy ? 185 : 152, 0.09);
+      synthTone({ freq: f, endFreq: f * 0.42, type: "sine", dur: heavy ? 0.105 : 0.072, vol: heavy ? 0.165 : 0.105, attack: 0.003, filterFreq: 900, drive: heavy ? 2.5 : 1.2, pan, reverb: 0.06 });
+      synthNoise({ color: "pink", dur: heavy ? 0.095 : 0.055, vol: heavy ? 0.15 : 0.092, attack: 0.003, filterFreq: jitterPitch(heavy ? 1550 : 1120, 0.12), filterEnd: 420, filterType: "bandpass", q: 1.4, pan, reverb: 0.08 });
     },
-    sionReviveStart() {
+
+    // 20. Zombie Limb Pop
+    limbPop(x = null) {
       ensureAudio();
-      // Rising necrotic furnace ignition rumble (1.0s tension!)
-      playTone(74, "sawtooth", 0.72, 0.20, 148, 0);
-      playTone(110, "sine", 0.72, 0.16, 220, 0.05);
-      playNoise(0.65, 0.18, 520, "bandpass", 0.9, 0);
+      if (!canTriggerSfx("limbPop", 65)) return;
+      const pan = worldPan(x);
+      synthTone({ freq: jitterPitch(245, 0.08), endFreq: 92, type: "sine", dur: 0.085, vol: 0.13, attack: 0.003, pan, reverb: 0.10 });
+      synthNoise({ color: "pink", dur: 0.055, vol: 0.075, attack: 0.003, filterFreq: 1400, filterEnd: 520, filterType: "bandpass", q: 1.6, pan });
     },
-    sionReviveBurst() {
+
+    // 21. Warm Organic Zombie Munch (Low-Fatigue Rhythmic Chomp)
+    chomp(x = null) {
       ensureAudio();
-      // Explosive crimson berserk roar shockwave!
-      playTone(88, "sine", 0.42, 0.30, 34, 0);
-      playTone(132, "sawtooth", 0.38, 0.24, 240, 0);
-      playTone(264, "triangle", 0.26, 0.15, 110, 0.06);
-      playNoise(0.32, 0.28, 860, "bandpass", 0.85, 0);
+      if (!canTriggerSfx("chomp", 95)) return;
+      const pan = worldPan(x);
+      synthNoise({ color: "brown", dur: 0.075, vol: 0.125, attack: 0.006, filterFreq: jitterPitch(660, 0.12), filterEnd: 310, filterType: "bandpass", q: 1.5, pan });
+      synthTone({ freq: jitterPitch(132, 0.10), endFreq: 68, type: "triangle", dur: 0.06, vol: 0.075, attack: 0.004, filterFreq: 420, pan });
     },
-    splat(heavy) {
-      ensureAudio();
-      // Organic juicy PopCap impact pop + low thud with pitch variation
-      const f = jitterPitch(heavy ? 195 : 155, 0.10);
-      playTone(f, "sine", heavy ? 0.11 : 0.075, heavy ? 0.17 : 0.11, f * 0.45, 0);
-      playNoise(heavy ? 0.11 : 0.06, heavy ? 0.18 : 0.11, jitterPitch(heavy ? 1550 : 1050, 0.12), "bandpass", 1.3, 0);
-    },
-    limbPop() {
-      ensureAudio();
-      playTone(jitterPitch(250, 0.08), "sine", 0.09, 0.14, 105, 0);
-      playNoise(0.05, 0.08, 1200, "bandpass", 1.5, 0);
-    },
-    chomp() {
-      ensureAudio();
-      playNoise(0.07, 0.12, jitterPitch(620, 0.12), "bandpass", 1.4, 0);
-      playTone(jitterPitch(125, 0.10), "triangle", 0.065, 0.08, 72, 0);
-    },
+
+    // 22. Huge Wave Cinematic Worlds Brass War Horn + Timpani
     hugeWave() {
       ensureAudio();
-      playTone(196, "sawtooth", 0.52, 0.14, 174.6, 0);
-      playTone(98, "sine", 0.55, 0.18, 87.3, 0);
-      playTone(146.8, "sawtooth", 0.72, 0.16, 130.8, 0.50);
-      playTone(73.4, "sine", 0.75, 0.20, 65.4, 0.50);
+      const notes = [
+        { f: 146.83, d: 0.00, dur: 0.58 },
+        { f: 138.59, d: 0.48, dur: 0.52 },
+        { f: 110.00, d: 0.94, dur: 0.95 }
+      ];
+      notes.forEach((n) => {
+        // Warm stereo detuned French horn / brass section
+        [-8, 8].forEach((det, idx) => {
+          synthTone({
+            freq: n.f,
+            endFreq: n.f * 0.985,
+            type: "sawtooth",
+            dur: n.dur,
+            vol: 0.095,
+            attack: 0.07,
+            delay: n.d,
+            filterFreq: 320,
+            filterEnd: 1150,
+            filterType: "lowpass",
+            q: 1.4,
+            drive: 2.2,
+            detune: det,
+            pan: idx === 0 ? -0.32 : 0.32,
+            reverb: 0.48
+          });
+        });
+        // Fifth harmonic brass reinforcement
+        synthTone({ freq: n.f * 1.498, type: "triangle", dur: n.dur, vol: 0.065, attack: 0.08, delay: n.d, filterFreq: 950, reverb: 0.48 });
+      });
+      // Deep orchestral timpani hits
+      synthSubDrop(110, 55, 0.34, 0.24, 0.0, 2.5, -0.2);
+      synthSubDrop(98, 49, 0.44, 0.26, 0.94, 3.0, 0.2);
     },
+
+    // 23. Worlds Championship Victory Fanfare (Orchestral Brass + Celestial Harp)
     win() {
       ensureAudio();
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        playTone(f, "triangle", 0.34, 0.15, null, i * 0.11);
-        playTone(f * 2, "sine", 0.26, 0.06, null, i * 0.11 + 0.02);
+      const triad = [523.25, 659.25, 783.99, 1046.5];
+      triad.forEach((f, i) => {
+        const d = i * 0.105;
+        synthFM({ carrier: f, ratio: 2.0, modIndex: 1.4, modDecay: 0.16, dur: 0.65, vol: 0.11, attack: 0.008, delay: d, pan: (i - 1.5) * 0.22, reverb: 0.50 });
+        synthTone({ freq: f * 0.5, type: "sawtooth", dur: 0.58, vol: 0.06, attack: 0.04, delay: d, filterFreq: 1200, filterEnd: 520, drive: 1.8, reverb: 0.46 });
       });
+      // Final shimmering C6 + G6 sparkle
+      synthFM({ carrier: 1318.51, ratio: 2.0, modIndex: 1.1, modDecay: 0.2, dur: 0.78, vol: 0.075, attack: 0.01, delay: 0.42, pan: 0.25, reverb: 0.56 });
+      synthFM({ carrier: 1567.98, ratio: 2.0, modIndex: 1.0, modDecay: 0.2, dur: 0.85, vol: 0.07, attack: 0.01, delay: 0.48, pan: -0.25, reverb: 0.56 });
     },
+
+    // 24. Cinematic Defeat Brass Descent
     lose() {
       ensureAudio();
       [293.66, 277.18, 261.63, 220.0].forEach((f, i) => {
-        playTone(f, "sawtooth", 0.38, 0.13, f * 0.9, i * 0.25);
-        playTone(f * 0.5, "sine", 0.40, 0.12, f * 0.45, i * 0.25);
+        const d = i * 0.27;
+        const dur = i === 3 ? 0.95 : 0.38;
+        synthTone({ freq: f, endFreq: f * 0.95, type: "sawtooth", dur, vol: 0.09, attack: 0.04, delay: d, filterFreq: 760, filterEnd: 240, filterType: "lowpass", drive: 2.0, detune: -6, pan: -0.25, reverb: 0.48 });
+        synthTone({ freq: f * 0.5, endFreq: f * 0.475, type: "triangle", dur, vol: 0.11, attack: 0.05, delay: d, filterFreq: 420, pan: 0.25, reverb: 0.45 });
       });
+    },
+
+    // 25. Creme (小奶油) Yone E+R Phase 1: Soul Unbound & Fate Sealed Blade Draw
+    cremeCast(x = null) {
+      ensureAudio();
+      const pan = worldPan(x);
+      // Violin harmonic eerie draw -> steel blade unsheathe
+      synthFM({ carrier: 1318.5, carrierEnd: 2093.0, ratio: 2.42, modIndex: 3.2, modDecay: 0.22, dur: 0.36, vol: 0.11, attack: 0.02, filterFreq: 5200, pan, reverb: 0.46 });
+      // Dark spiritual wind suction
+      synthNoise({ color: "pink", dur: 0.36, vol: 0.15, attack: 0.06, filterFreq: 420, filterEnd: 3400, filterType: "bandpass", q: 1.8, pan, reverb: 0.42 });
+      // Deep spirit-realm sub swell
+      synthTone({ freq: 68, endFreq: 118, type: "sawtooth", dur: 0.36, vol: 0.13, attack: 0.08, filterFreq: 220, filterEnd: 680, filterType: "lowpass", drive: 3.0, pan, reverb: 0.32 });
+    },
+
+    // 26. Creme (小奶油) Yone R Phase 2: Twin-Blade Lightning Blink-Slash Across the Lane!
+    cremeSlash() {
+      ensureAudio();
+      // Left-to-right stereo sweeping dual-blade tear!
+      synthFM({ carrier: 1860, carrierEnd: 520, ratio: 2.76, modIndex: 4.6, modDecay: 0.14, dur: 0.28, vol: 0.135, attack: 0.002, pan: -0.45, reverb: 0.48 });
+      synthFM({ carrier: 1240, carrierEnd: 380, ratio: 2.15, modIndex: 3.8, modDecay: 0.16, dur: 0.32, vol: 0.125, attack: 0.004, delay: 0.045, pan: 0.45, reverb: 0.50 });
+      // Razor crimson wind rip
+      synthNoise({ color: "pink", dur: 0.26, vol: 0.22, attack: 0.003, filterFreq: 4800, filterEnd: 780, filterType: "bandpass", q: 1.5, pan: 0.15, reverb: 0.38 });
+      // Heavy anime dash sub-impact
+      synthSubDrop(145, 32, 0.30, 0.28, 0, 5.5, 0);
+    },
+
+    // 27. Creme (小奶油) Yone E Snapback + Azakana Execution Mark Detonation!
+    cremeDetonate(x = null) {
+      ensureAudio();
+      const pan = worldPan(x);
+      // Crisp spirit snapback whip
+      synthNoise({ color: "pink", dur: 0.12, vol: 0.14, attack: 0.003, filterFreq: 3200, filterEnd: 880, filterType: "bandpass", q: 1.6, pan, reverb: 0.35 });
+      // Colossal execution sub-detonation
+      synthSubDrop(122, 24, 0.52, 0.34, 0.02, 7.0, 0);
+      // Shattering crimson-gold Azakana seal chime chord (stereo!)
+      [587.33, 880.0, 1174.66, 1760.0].forEach((f, i) => {
+        synthFM({
+          carrier: f,
+          carrierEnd: f * 0.94,
+          ratio: 2.756,
+          modIndex: 4.0,
+          modDecay: 0.18,
+          dur: 0.54,
+          vol: 0.088 - i * 0.01,
+          attack: 0.002,
+          delay: 0.02 + i * 0.015,
+          pan: (i - 1.5) * 0.34,
+          reverb: 0.56
+        });
+      });
+      // Crimson glass-shatter crackle tail
+      synthNoise({ color: "white", dur: 0.24, vol: 0.12, attack: 0.002, delay: 0.02, filterFreq: 5200, filterEnd: 1400, filterType: "highpass", reverb: 0.45 });
     }
   };
 
@@ -707,15 +1315,17 @@
   const TROPHY_WELL_CENTER = { x: 76, y: 54 };
 
   let state = {
-    levelId: "1-4", // Default to new Level 1-4 selected!
+    levelId: "1-5", // Default to new Level 1-5 selected!
     phase: "title", // title | intro | readyset | playing | paused | won | lost
     introIdx: 0,
     readyTimer: 0,
     readyStep: 0,
     time: 0,
-    trophies: 150,
-    selectedTool: null, // 'uzi' | 'bin' | 'knight' | 'jkl' | 'shovel' | null
-    cardCooldowns: { uzi: 0, bin: 0, knight: 0, jkl: 0 },
+    trophies: 175,
+    selectedTool: null, // 'uzi' | 'bin' | 'knight' | 'jkl' | 'creme' | 'shovel' | null
+    cardTipHero: null,
+    cardTipTimer: 0,
+    cardCooldowns: { uzi: 0, bin: 0, knight: 0, jkl: 0, creme: 0 },
     skyDropTimer: 3.5,
     hoverCell: null,
     mouseX: 0,
@@ -727,6 +1337,7 @@
     zombies: [],
     projectiles: [],
     punchWaves: [],   // Visual boxing fist shockwaves for Bin!
+    cremeSkills: [],  // Yone E+R Spirit Unbound + Fate Sealed active sequences for Creme!
     fallingTrophies: [],
     mowers: [],
     eClawEffects: [],
@@ -775,13 +1386,14 @@
     state.time = 0;
     state.trophies = lvl.startTrophies;
     state.selectedTool = null;
-    state.cardCooldowns = { uzi: 0, bin: 0, knight: 0, jkl: 0 };
+    state.cardCooldowns = { uzi: 0, bin: 0, knight: 0, jkl: 0, creme: 0 };
     state.skyDropTimer = 3.2;
     state.shakeTime = 0;
     state.plants = [];
     state.zombies = [];
     state.projectiles = [];
     state.punchWaves = [];
+    state.cremeSkills = [];
     state.fallingTrophies = [];
     state.eClawEffects = [];
     state.gibLimbs = [];
@@ -844,6 +1456,279 @@
     startTitleVideo();
   }
   startTitleVideo();
+
+  // ==================== 电竞全图鉴数据库（特邀史官 · 姿态 Zz1tai 深度解说） ====================
+  const ALMANAC_DATA = {
+    heroes: [
+      {
+        id: "knight",
+        name: "knight（黄金左手）",
+        sub: "100 奖杯 · 隐身暴击",
+        stage: "STAGE 1-1 解锁",
+        role: "远程爆发 / 暗影刺客",
+        imgKey: "knight_card",
+        stats: ["经费：100 奖杯", "冷却：5.0 秒", "生命：300", "攻速：1.45 秒/次", "伤害：20 / 破隐 100(5倍)"],
+        mechanics: [
+          "【胎藏遍野（普攻）】每 1.45 秒发射 1 枚幽绿灵体婴儿，造成 20 点伤害（等效 1 颗原版豌豆）。",
+          "【大赛隐身】每发射满 3 次普攻后自动释放烟雾进入 100% 完全透明隐身状态，隐身期间免疫姜丝啃咬，也无法被 TheShy 铁男的 E 技能选中拉取。",
+          "【破隐五倍手里剑】隐身后的下一次出手会显形为阿卡丽暗影忍者形态，甩出强化手里剑造成 5 倍普攻伤害（100 点）并回归常态循环。"
+        ],
+        quotes: [
+          "“我是真的很想赢，拿冠军的感觉真的太爽了。”",
+          "“这把打团我先隐个身，等对面交完关键技能再一刀收割！”"
+        ],
+        career: "卓定（ID: knight），LPL 顶级国产中单代表，因左手握鼠的独特习惯被誉为“黄金左手”。早年以惊人操作登顶韩服第一，职业生涯先后效力 SN、TES、JDG、BLG，多次斩获 LPL 联赛冠军与 2023 年 MSI 季中冠军赛冠军及 FMVP，以深厚的英雄池与极致团战拉扯闻名赛场。",
+        zz1taiLine: "兄弟们看好了啊！左手这英雄一到关键团直接进雾里玩失踪，对面铁男 E 技能都钩不到空气，等他阿卡丽显形那发 5 倍伤害 100 血手里剑甩下来，对面姜丝当场就得回泉水看黑白电视！"
+      },
+      {
+        id: "uzi",
+        name: "Uzi（简自豪 · 狂小狗）",
+        sub: "50 奖杯 · 经济核心",
+        stage: "STAGE 1-2 解锁",
+        role: "经济核心 / 奖杯生产",
+        imgKey: "uzi_card",
+        stats: ["经费：50 奖杯", "冷却：5.0 秒", "生命：300", "产出：+25 奖杯 / 15.4 秒", "产杯量：再 +25%"],
+        mechanics: [
+          "【世界赛奖杯经济】种下约 4.2~5.4 秒产出首座召唤师奖杯，此后每 15.4 秒稳定产出 1 座 +25 经费的世界赛奖杯（单位时间产杯量再次提升 25%）。",
+          "【捧杯欢呼预告】距离出杯还剩 2.6 秒时，Uzi 会触发双层骨骼专属动作：先深蹲蓄力聚起金光，随后连续三次狂喜蹦跳高举奖杯，最后从奖杯顶端爆金弹出新奖杯！",
+          "【前排保护建议】本身无攻击能力且血量为标准 300，建议部署在后排并配合钢背兽 Bin 保护。"
+        ],
+        quotes: [
+          "“我们是冠军！！”（2018 MSI 巴黎夺冠高举奖杯）",
+          "“再给我两件套，这波团我一个人把对面全点了！”"
+        ],
+        career: "简自豪（ID: Uzi），英雄联盟名人堂成员、LPL 006 号传奇 ADC。2013 与 2014 年连续两年率队杀入全球总决赛决赛，以极致走A薇恩名场面封神；2018 年率领 RNG 斩获 LPL 春夏双冠、MSI 季中冠军赛冠军及雅加达亚运会表演赛金牌，是无数玩家心中的 LPL 青春图腾。",
+        zz1taiLine: "哎哟喂！狗哥这产杯效率加了 25% 之后简直跟当年下路吃三路线一样离谱！你看他每次要出奖杯前那三连蹦跳举杯的架势，隔着五条草坪都能感受到巴黎那晚的含金量！"
+      },
+      {
+        id: "bin",
+        name: "钢背兽 Bin（陈泽彬）",
+        sub: "100 奖杯 · 双形态前排",
+        stage: "STAGE 1-3 解锁",
+        role: "点击切形态 / 坦克 & 近战",
+        imgKey: "bin_card",
+        stats: ["经费：100 奖杯", "冷却：15.0 秒（3倍）", "基础血量：300", "钢背减伤：92%（坚果级）", "健身减伤：66.7%（3倍防）"],
+        mechanics: [
+          "【左键点击随时转身切形态】不手持卡牌/铲子时，鼠标左键直接点击场上的 Bin 即可瞬间 180° 转身切换「钢背形态」与「健身形态」。",
+          "【形态一 · 钢背形态（默认）】背对敌军亮出 BIN 战袍，血量上限不变但享有 92% 超高额减伤（等效约 3750 坚果级耐久），受击迸发金属火花与打铁音效，专抗铁男巨锤与塞恩重斧。",
+          "【形态二 · 健身形态】转身摆出 BLG 拳击抱架，享有普通植物 3 倍防御（66.7% 减伤，等效 900 耐久）；前方 1 格出现敌人时打出高速「左刺拳(16) → 右直拳(16) → 重摆拳(26)」三连击，打完三拳后抱架缓冲 1.05 秒。"
+        ],
+        quotes: [
+          "“我觉得我就是世界第一上单。”",
+          "“敬请期待我的剑姬、青钢影和武器大师，上路这把交给我！”"
+        ],
+        career: "陈泽彬（ID: Bin），LPL 新生代顶尖国产上单。2020 年随 SN 杀入 S10 全球总决赛决赛并在决赛舞台斩获历史首个总决赛五杀（无双剑姬）；2022 年随 RNG 拿下 MSI 冠军，此后成为 BLG 全华班绝对核心，多次斩获 LPL 冠军，以极致对线压制力与“钢背”自信气质著称。",
+        zz1taiLine: "我跟你们讲，Bin 哥这角色玩的就是一个博弈！对面塞恩大斧头举起来的时候赶紧点他切回钢背听打铁声，等铁男 E 技能交完直接转身健身三连拳教他做人，这上单单杀味太冲了！"
+      },
+      {
+        id: "jkl",
+        name: "哥哥 JackeyLove（喻文波）",
+        sub: "300 奖杯 · 三路音符魅惑",
+        stage: "STAGE 1-4 解锁",
+        role: "三路齐发 / 概率魅惑核心",
+        imgKey: "jkl_card",
+        stats: ["经费：300 奖杯", "冷却：10.0 秒", "生命：300", "单发伤害：15（-25%）", "攻速：0.48 秒（3倍）", "魅惑率：每次命中 0.5%"],
+        mechanics: [
+          "【上中下三路同时进攻】独立侦测自身所在行及上、下相邻共 3 路前方敌军（放置悬停时高亮三路范围）；只要两路或三路同时来怪，即同步向多路齐发丝滑贝塞尔弧线音符！",
+          "【3 倍攻速与五线谱流光】攻速高达普通选手的 3 倍（每 0.48 秒开唱一拍，单发 15 伤害），每枚音符附带丰川祥子风格钴蓝五线谱丝带与十字真音斩受击爆闪。",
+          "【0.5% 概率「魅惑」策反】每次音符命中敌方僵尸时有 0.5% 概率触发魅惑，直接将其策反投靠植物阵营，转身向右反杀其他姜丝（连铁男与塞恩都能被唱到叛变！）。"
+        ],
+        quotes: [
+          "“接 Q 辣舞？那叫卖破绽开团，懂不懂什么叫顶级 AD 的胆识啊！”",
+          "“别急，等我把《Uptown Funk》唱完，对面直接自己内讧！”"
+        ],
+        career: "喻文波（ID: JackeyLove），LPL 首位出道即巅峰的冠军 ADC。2018 年以 17 岁之龄随 iG 夺得 LPL 历史首座 S 赛全球总决赛冠军，S8 八强赛对阵 KT 的卡莎“赌上职业生涯的闪现”名垂青史；随后加盟 TES 斩获 MSC 季中杯与多次 LPL 冠军，以大心脏与超高话题度被称为“哥哥”。",
+        zz1taiLine: "哇这波哥哥拿麦站在中路一开唱，上中下三路同时飙五线谱，简直比咱们主页《Uptown Funk》还上头！别看魅惑只有 0.5%，架不住他一秒唱两轮还三路齐发，欧皇附体的时候照样能把对面塞恩唱到反水帮咱们推塔！"
+      },
+      {
+        id: "creme",
+        name: "小奶油 Creme（林坚）",
+        sub: "225 奖杯 · 永恩 E+R 主动清路",
+        stage: "STAGE 1-5 解锁",
+        role: "主动大招 / 整路秒杀斩杀",
+        imgKey: "creme_card",
+        stats: ["经费：225 奖杯", "卡牌冷却：15.0 秒", "生命：300（标准）", "普攻：无（纯主动技能）", "技能冷却：15.0 秒", "伤害：1800 斩杀线"],
+        mechanics: [
+          "【无普攻 · 点击主动释放 E+R】小奶油平时不进行普通攻击；当脚下黑红永恩灵印就绪闪烁时，鼠标左键直接点击场上的小奶油，即可手动发动「破障之锋 E × 封尘绝念斩 R」组合技！",
+          "【永恩 E+R 灵体斩杀演出】原地锚定黑红灵体虚影，拉出双股缠绕黑红灵链并沿整条战线瞬闪双刃斩穿，为沿途所有敌军打上猩红亚扎卡纳处决印记；灵体归位瞬间所有印记同时爆裂！",
+          "【1800 点斩杀秒杀机制】印记引爆时对整路敌军造成高达 1800 点终结伤害——普通姜丝、旗手、铁男与一阶段塞恩全部瞬间清场，但面对未来血量突破 1800 的超厚终极 BOSS 时将保留残血不会被无条件秒杀。",
+          "【15 秒快节奏战术冷却】每次释放后进入 15 秒充能冷却（脚下金红圆环实时显示充能进度），且本体血量仅为普通植物 300，务必保护好这门关键清场核武！"
+        ],
+        quotes: [
+          "“中路英雄海？阿卡丽、塞拉斯、永恩，拿上来直接冲就完了！”",
+          "“别急着交小车，等他们塞恩铁男站成一排，看我一个 E+R 全收！”"
+        ],
+        career: "林坚（ID: Creme），LPL 新生代极具进攻天赋的国产中单，因打法凶悍操作华丽被粉丝亲切称为“小奶油”。早年效力 OMG 以一手天秀阿卡丽、塞拉斯斩获五杀惊艳联赛，加盟 TES 后迅速成长为队伍中路大腿，擅长永恩、小炮等极致操作型英雄，关键局屡次凭借果断进场改写团战走势。",
+        zz1taiLine: "兄弟们这小奶油也太帅了吧！平时提着小提琴站草坪上深藏不露，等你点他那一下直接黑红灵链一扯，永恩 E+R 封尘绝念斩一刀贯穿整条草坪，归位瞬间满屏猩红印记啪地全炸开！15 秒一发冷却拉满节奏，清双塞恩那叫一个解压！"
+      }
+    ],
+    zombies: [
+      {
+        id: "normal",
+        name: "普通姜丝",
+        sub: "200 HP · 基础先锋",
+        stage: "STAGE 1-1 登场",
+        role: "常规步兵",
+        imgKey: "zombie_head",
+        stats: ["生命：200（10 发普攻）", "啃咬：30 / 0.56 秒", "移速：标准", "特效：半血断臂 / 阵亡掉头"],
+        mechanics: [
+          "【60 帧原版骨骼步态】12 关节正向运动学实时解算，脚底步幅与移速防滑耦合，还原原版一瘸一拐的经典节奏。",
+          "【物理受击反馈】血量跌破 50% 时左臂物理脱落弹地；血量归零时头部弹出弹跳，无头躯干踉跄半秒倒地。"
+        ],
+        quotes: [
+          "“前面的奖杯别跑，晒哥马上就到！”"
+        ],
+        career: "活跃于各大电竞评论区与弹幕海洋的神秘先锋军团，单兵作战能力平平，但成群结队涌上五路草坪时依然能给后排制造巨大防线压力。",
+        zz1taiLine: "这就是最经典的先锋小兵了，单个看着挺好欺负，结果到了五路后期一大波压过来，没放 Bin 哥和哥哥清场的话照样把你草坪啃得干干净净！"
+      },
+      {
+        id: "flag",
+        name: "IG 旗手姜丝",
+        sub: "220 HP · 大波领军",
+        stage: "STAGE 1-1 登场",
+        role: "大波冲锋旗手",
+        imgKey: "ig_part_flag_arm",
+        stats: ["生命：220", "啃咬：30 / 0.56 秒", "移速：较快（1.3x）", "出场：最终大波领头"],
+        mechanics: [
+          "【大波冲锋信号】每当屏幕中央响起警报“一大波姜丝即将来袭”时，由他高举 IG 经典白旗领头冲锋。",
+          "【五彩光效左手】移速显著快于普通姜丝，需要优先集火拦截，防止他率先撞破前排防线。"
+        ],
+        quotes: [
+          "“仁川的旗帜已经插到前院了，全体姜丝给我冲锋！”"
+        ],
+        career: "致敬 2018 年仁川捧杯夜漫天飘扬的黑白队旗，如今化作最终决战波次的冲锋号角，只要白旗出现在马路尽头，就意味着整关最猛烈的总攻正式打响。",
+        zz1taiLine: "看到这面 IG 白旗摇起来兄弟们就得打起十二分精神了！这哥们跑得比普通姜丝快一截，后面紧跟着的全是铁男和塞恩大哥！"
+      },
+      {
+        id: "morde",
+        name: "TheShy（铁男 · 莫德凯撒）",
+        sub: "600 HP · E 技能无伤拉人",
+        stage: "STAGE 1-2 登场",
+        role: "精英重装 / 位移克星",
+        imgKey: "mk_helmet_head",
+        stats: ["生命：600（普通 3 倍）", "武器伤害：60 / 锤（2 倍）", "E 技能：无伤强拉（CD 8.5s）", "拉取范围：同排前方 420px"],
+        mechanics: [
+          "【E 技能 · 断魂一扼（无伤位移）】发现同排较远处的可见选手时，播放原版鬼爪音效并在地面伸出幽冥巨爪，将目标无伤强制拖拽到自己面前的空格上（对隐身中的 knight 无效！）。",
+          "【夜陨巨锤猛砸】贴近选手后双手高举巨锤砸落地面，每次攻击造成 60 点伤害（普通姜丝的 2 倍）并伴随震屏冲击波。",
+          "【克制技巧】用钢背形态的 Bin 顶在最前排挡住铁男，或利用 knight 的隐身规避鬼爪拉取。"
+        ],
+        quotes: [
+          "“喜欢发育吗？过来跟我单挑！”",
+          "“对线嘛，就是要一直压制，拉过来打一套很正常。”"
+        ],
+        career: "姜承録（ID: TheShy），S8 全球总决赛冠军上单，LPL 史上最具压迫感与观赏性的上单巨星之一。“天神下凡”剑魔一砍四震撼世界，此后无论铁男、杰斯还是长手上单，都以极致进攻美学在 LPL 留下无数名场面。",
+        zz1taiLine: "最折磨后排的来了！你辛辛苦苦在后排种的 Uzi 和哥哥，铁男一抬手一个 E 直接无伤拽到脸前举大锤一顿砸！记住一定要拿钢背 Bin 站最前面替后排挡爪子！"
+      },
+      {
+        id: "sion",
+        name: "TheShy（塞恩 · 亡灵战神）",
+        sub: "1000+200 HP · 1秒浴血复活",
+        stage: "STAGE 1-4 登场",
+        role: "终极重装 BOSS / 二阶段狂暴",
+        imgKey: "sn_head_gib",
+        stats: ["一阶段：1000 HP（5倍）", "一阶段：1/3 攻速 · 80% 移速", "复活演出：1.0 秒（期间无敌）", "二阶段：200 HP · 4倍移速 · 2倍攻速"],
+        mechanics: [
+          "【一阶段 · 重装战神】拥有恐怖的 1000 点血量（普通姜丝 5 倍），以 80% 移速沉稳推进，挥舞骷髅巨斧缓慢重劈（攻速为普通姜丝 1/3，每 1.68 秒一记 60 伤地裂重斧）。",
+          "【被动 · 死亡荣耀（1 秒急速复活）】一阶段血量归零后不会直接死亡，而是触发 1.0 秒猩红熔炉法阵复活演出（期间无敌）。",
+          "【二阶段 · 猩红狂暴】复活后甩掉巨斧，拥有与普通姜丝相同的 200 HP，徒手重拳攻速暴涨至普通姜丝的 2 倍，移速更飙升至恐怖的 4 倍极速狂冲！必须留足火力或靠钢背 Bin 顶住这波泥头车反扑！"
+        ],
+        quotes: [
+          "“死一次而已，看我起尸四倍极速把你们全送走！”",
+          "“大不了就是一换一，亡灵战神绝不回头！”"
+        ],
+        career: "TheShy 职业生涯中极具节目效果的招牌重装英雄之一——送死流塞恩拆塔与正面泥头车开团名场面频出，哪怕血条见底也要凭被动“死亡荣耀”起身狂追半张地图，将“永不后退的进攻哲学”演绎到极致。",
+        zz1taiLine: "第四关终极 BOSS 来了兄弟们！一阶段 1000 血肉得像堵墙，好不容易打死了，人家 1 秒直接猩红起尸，200 血带着 4 倍泥头车移速和双倍攻速冲过来疯狂王八拳！要是能让哥哥 0.5% 魅惑把这尊大佛策反了，那画面我都不敢想！"
+      }
+    ]
+  };
+
+  const almanacOverlay = document.getElementById("almanac-overlay");
+  const almanacRoster = document.getElementById("almanac-roster");
+  const zz1taiImg = document.getElementById("zz1tai-img");
+  const zz1taiAvatarWrap = document.getElementById("zz1tai-avatar-wrap");
+  const zz1taiText = document.getElementById("zz1tai-text");
+  if (zz1taiImg && ASSETS.zz1tai) zz1taiImg.src = ASSETS.zz1tai;
+
+  let almanacTab = "heroes";
+  let almanacSelectedId = "knight";
+
+  function renderAlmanacDetail(item) {
+    if (!item) return;
+    const portEl = document.getElementById("alm-portrait");
+    if (portEl && ASSETS[item.imgKey]) portEl.src = ASSETS[item.imgKey];
+    document.getElementById("alm-stage-badge").textContent = item.stage;
+    document.getElementById("alm-role-badge").textContent = item.role;
+    document.getElementById("alm-name").textContent = item.name;
+
+    const statsEl = document.getElementById("alm-stats");
+    statsEl.innerHTML = item.stats.map((s) => `<span class="stat-chip">${s}</span>`).join("");
+
+    const mechEl = document.getElementById("alm-mechanics");
+    mechEl.innerHTML = item.mechanics.map((m) => `<li>${m}</li>`).join("");
+
+    const quotesEl = document.getElementById("alm-quotes");
+    quotesEl.innerHTML = item.quotes.map((q) => `<div class="quote-item">${q}</div>`).join("");
+
+    document.getElementById("alm-career").textContent = item.career;
+
+    if (zz1taiText) zz1taiText.textContent = item.zz1taiLine;
+    if (zz1taiAvatarWrap) {
+      zz1taiAvatarWrap.classList.remove("pop");
+      void zz1taiAvatarWrap.offsetWidth;
+      zz1taiAvatarWrap.classList.add("pop");
+    }
+  }
+
+  function renderAlmanacRoster() {
+    const list = ALMANAC_DATA[almanacTab] || [];
+    if (!list.some((x) => x.id === almanacSelectedId) && list.length > 0) {
+      almanacSelectedId = list[0].id;
+    }
+    almanacRoster.innerHTML = "";
+    list.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.className = "roster-card" + (item.id === almanacSelectedId ? " active" : "");
+      btn.innerHTML = `
+        <img src="${ASSETS[item.imgKey] || ""}" alt="${item.name}" />
+        <span class="roster-card-name">${item.name.split("（")[0]}</span>
+        <span class="roster-card-sub">${item.sub}</span>
+      `;
+      btn.addEventListener("click", () => {
+        SFX.hexClick();
+        almanacSelectedId = item.id;
+        renderAlmanacRoster();
+        renderAlmanacDetail(item);
+      });
+      almanacRoster.appendChild(btn);
+    });
+    const cur = list.find((x) => x.id === almanacSelectedId) || list[0];
+    renderAlmanacDetail(cur);
+  }
+
+  const btnOpenAlmanac = document.getElementById("btn-open-almanac");
+  const btnCloseAlmanac = document.getElementById("btn-close-almanac");
+  if (btnOpenAlmanac && almanacOverlay) {
+    btnOpenAlmanac.addEventListener("click", () => {
+      SFX.hexClick();
+      renderAlmanacRoster();
+      almanacOverlay.classList.add("active");
+    });
+  }
+  if (btnCloseAlmanac && almanacOverlay) {
+    btnCloseAlmanac.addEventListener("click", () => {
+      SFX.hexClick();
+      almanacOverlay.classList.remove("active");
+    });
+  }
+  document.querySelectorAll(".almanac-tab").forEach((tabBtn) => {
+    tabBtn.addEventListener("click", () => {
+      SFX.hexClick();
+      almanacTab = tabBtn.getAttribute("data-tab") || "heroes";
+      document.querySelectorAll(".almanac-tab").forEach((b) => b.classList.remove("active"));
+      tabBtn.classList.add("active");
+      renderAlmanacRoster();
+    });
+  });
 
   daveLayer.addEventListener("click", () => {
     if (state.phase !== "intro") return;
@@ -1375,12 +2260,56 @@
     p.punchStep = 0;
     p.punchAnim = 0;
     p.comboRestTimer = 0.15;
-    SFX.stanceSwitch(nextStance === "boxer");
+    SFX.stanceSwitch(nextStance === "boxer", p.x);
     spawnShockwaveRing(
       p.x,
       p.footY - 4,
       nextStance === "armor" ? "rgba(255, 213, 79, 0.9)" : "rgba(10, 200, 185, 0.9)"
     );
+  }
+
+  // ==================== 小奶油 Creme Active Skill: Yone E+R (破障之锋 × 封尘绝念斩) ====================
+  const CREME_EXECUTE_CAP = 1800; // Classic PvZ Cob-Cannon / Cherry Bomb execution cap (one-shots up to 1800 HP; future mega-bosses >1800 HP survive!)
+
+  function triggerCremeER(p) {
+    if (!p || p.kind !== "creme" || p.cremeCasting || p.beingPulled) return;
+    if (p.cremeCd > 0) {
+      SFX.hexClick();
+      return;
+    }
+    const cellEnd = getCellRect(p.row, COLS - 1);
+    const laneEndX = Math.max(p.x + 260, cellEnd.x + cellEnd.w + 90);
+    p.cremeCasting = true;
+    p.cremeCd = p.cremeCdMax || 15.0;
+
+    SFX.cremeCast(p.x);
+    spawnShockwaveRing(p.x, p.footY - 6, "rgba(255, 48, 72, 0.92)");
+
+    state.cremeSkills.push({
+      plant: p,
+      row: p.row,
+      originX: p.x,
+      footY: p.footY,
+      endX: laneEndX,
+      spiritX: p.x,
+      elapsed: 0,
+      // 5 Cinema Phases matching reference Yone E+R video:
+      // 0.00 -> 0.36s: E Spirit Anchor + R Dual-Rail Corridor Channel
+      // 0.36 -> 0.58s: R Lightning Blink-Dash + Twin-Blade X-Cross Slash + Mark & Stun
+      // 0.58 -> 0.96s: Crossed-Blade Spirit Hold + Braided Black-Red Tether Tension
+      // 0.96 -> 1.18s: E Supersonic Spirit Snapback Along Tether
+      // 1.18 -> 1.62s: Simultaneous Azakana Mark Shatter + 1800 DMG Execution Pillars!
+      tDashStart: 0.36,
+      tDashEnd: 0.58,
+      tSnapStart: 0.96,
+      tDetonate: 1.18,
+      totalDur: 1.62,
+      slashed: false,
+      detonated: false,
+      markedZombies: [],
+      afterimages: [],
+      detonatePoints: []
+    });
   }
 
   canvas.addEventListener("mousemove", (e) => {
@@ -1389,7 +2318,7 @@
     state.mouseY = y;
     state.hoverCell = screenToCell(x, y);
 
-    // Interactive pointer cursor when hovering a clickable trophy or planted Bin
+    // Interactive pointer cursor when hovering a clickable trophy, planted Bin, or ready Creme
     let pointer = false;
     if (state.phase === "playing") {
       if (
@@ -1398,7 +2327,10 @@
         pointer = true;
       } else if (!state.selectedTool && state.hoverCell) {
         const hp = state.plants.find(
-          (p) => p.row === state.hoverCell.row && p.col === state.hoverCell.col && p.kind === "bin"
+          (p) =>
+            p.row === state.hoverCell.row &&
+            p.col === state.hoverCell.col &&
+            (p.kind === "bin" || (p.kind === "creme" && p.cremeCd <= 0 && !p.cremeCasting))
         );
         if (hp) pointer = true;
       }
@@ -1446,7 +2378,9 @@
               ? "三路防线大捷！下一关将五路草坪全开，双形态【钢背兽 Bin】即将参战！"
               : lvl.nextId === "1-4"
                 ? "五路防线固若金汤！下一关【哥哥 JackeyLove】拿麦登台，迎战会复活的【TheShy 塞恩】！"
-                : "成功击溃五路塞恩、铁男与姜丝大军，完美捍卫了全球总决赛奖杯！";
+                : lvl.nextId === "1-5"
+                  ? "歌神唱退塞恩大军！最终关【小奶油 Creme】携永恩 E+R 封尘绝念斩降临前院！"
+                  : "五虎全明星完美配合，一记封尘绝念斩横扫千军，成功将全球总决赛奖杯永远留在了家里！";
           if (lvl.nextId) {
             btnNextLevel.classList.remove("hidden");
             btnNextLevel.querySelector(".btn-text").textContent = `前往下一关 (${lvl.nextId})`;
@@ -1469,15 +2403,20 @@
       }
     }
 
-    // 3. Seed Deck Cards
+    // 3. Seed Deck Cards (clicking any card also displays its concise mechanic tooltip!)
     const deck = currentLevel().deck;
     for (let s = 0; s < deck.length; s++) {
       const heroId = deck[s];
       const def = HERO_DEFS[heroId];
       const rect = getSeedSlotRect(s);
       if (inRect(x, y, rect)) {
+        state.cardTipHero = heroId;
+        state.cardTipTimer = 3.2;
         if ((state.cardCooldowns[heroId] || 0) <= 0 && state.trophies >= def.cost) {
           state.selectedTool = state.selectedTool === heroId ? null : heroId;
+          if (!state.selectedTool) state.cardTipTimer = 0;
+          SFX.hexClick();
+        } else {
           SFX.hexClick();
         }
         return;
@@ -1517,6 +2456,10 @@
           toggleBinStance(clickedPlant);
           return;
         }
+        if (clickedPlant.kind === "creme") {
+          triggerCremeER(clickedPlant);
+          return;
+        }
       }
 
       const heroDef = HERO_DEFS[state.selectedTool];
@@ -1542,9 +2485,9 @@
           stealthed: false,
           attackAnim: 0,
           stealthStrikeAnim: 0,
-          // Uzi Sunflower fields
-          sunTimer: 6.5 + Math.random() * 2.0,
-          sunInterval: 24.0,
+          // Uzi Sunflower fields (+25% trophy output again: 19.2s / 1.25 = 15.4s!)
+          sunTimer: 4.2 + Math.random() * 1.2,
+          sunInterval: 15.4,
           sunProducePop: 0,
           // Bin (钢背兽) Dual-Stance fields: starts in 钢背形态 ('armor'), click to toggle 'boxer'!
           stance: "armor",
@@ -1560,6 +2503,10 @@
           jklShots: 0,
           jklSingGlow: 0,
           jklTargetRow: row,
+          // Creme (小奶油) Yone E+R Active Skill fields (15s cooldown, ready on plant, NO basic attack!)
+          cremeCd: 0,
+          cremeCdMax: 15.0,
+          cremeCasting: false,
           beingPulled: false,
           spawnPop: 0.38,
           swayPhase: Math.random() * Math.PI * 2
@@ -1567,6 +2514,7 @@
         state.trophies -= heroDef.cost;
         state.cardCooldowns[heroDef.id] = heroDef.cdMax;
         state.selectedTool = null;
+        state.cardTipTimer = 0;
         SFX.plant();
         // Hand-crafted PopCap planting soil clods + grass blades!
         spawnSplat(cell.cx, cell.footY - 4, "#6d4c2f", 7, 4.4);
@@ -1657,8 +2605,8 @@
         spawnShockwaveRing(plant.x + 6, plant.footY - 4, "rgba(255, 213, 79, 0.88)");
       }
     } else if (plant.kind === "bin" && plant.stance === "boxer") {
-      // 健身形态: 2x normal plant defense (50% damage taken, maxHp remains 300 -> 600 effective HP)
-      plant.hp -= rawDamage * 0.5;
+      // 健身形态: 3x normal plant defense (~66.7% damage reduction, maxHp remains 300 -> 900 effective HP)
+      plant.hp -= rawDamage / 3;
       if (isMordeSmash) {
         SFX.mordeSmash();
         state.shakeMag = Math.max(state.shakeMag, 3.2);
@@ -1717,6 +2665,9 @@
     });
     if (state.hugeWaveBannerTimer > 0) {
       state.hugeWaveBannerTimer = Math.max(0, state.hugeWaveBannerTimer - dt);
+    }
+    if (state.cardTipTimer > 0) {
+      state.cardTipTimer = Math.max(0, state.cardTipTimer - dt);
     }
 
     // Sky Summoner's Cup drops (authentic PvZ daytime sky sun interval)
@@ -1782,16 +2733,20 @@
       }
     }
 
-    // Wave Progression
+    // Wave Progression (preserve early-game economy farming window instead of instant wave rushing!)
     state.waveElapsed += dt;
     if (
       state.spawnedIndex > 0 &&
       state.spawnedIndex < waves.length &&
       state.zombies.length === 0
     ) {
-      const nextT = waves[state.spawnedIndex].t;
-      if (nextT - state.waveElapsed > 2.2) {
-        state.waveElapsed = nextT - 2.2;
+      const nextW = waves[state.spawnedIndex];
+      const nextT = nextW.t;
+      // During the first 4 early farming waves, keep at least 6.5s of breathing room even if cleared fast;
+      // Mid/late game uses 3.8s (4.5s breather before Huge Wave) so pacing builds cleanly into the finale!
+      const minBreather = state.spawnedIndex <= 4 ? 6.5 : nextW.isHugeWave ? 4.5 : 3.8;
+      if (nextT - state.waveElapsed > minBreather) {
+        state.waveElapsed = nextT - minBreather;
       }
     }
 
@@ -1886,7 +2841,7 @@
             p.punchStep = 1;
             p.punchStepDur = 0.15;
             p.punchStepTimer = p.punchStepDur;
-            SFX.boxPunch(false);
+            SFX.boxPunch(false, p.x);
             damageZombie(boxTarget, 16, Math.min(boxTarget.x, p.x + 74), p.footY - 66, false, "#4dd0e1", 1);
             state.punchWaves.push({
               x: p.x + 56,
@@ -1907,7 +2862,7 @@
               p.punchStepDur = 0.16;
               p.punchStepTimer = p.punchStepDur;
               if (boxTarget) {
-                SFX.boxPunch(false);
+                SFX.boxPunch(false, p.x);
                 damageZombie(boxTarget, 16, Math.min(boxTarget.x, p.x + 80), p.footY - 62, false, "#f48fb1", 1.5);
               }
               state.punchWaves.push({
@@ -1925,7 +2880,7 @@
               p.punchStepDur = 0.23;
               p.punchStepTimer = p.punchStepDur;
               if (boxTarget) {
-                SFX.boxPunch(true);
+                SFX.boxPunch(true, p.x);
                 state.shakeMag = Math.max(state.shakeMag, 2.4);
                 state.shakeTime = Math.max(state.shakeTime, 0.10);
                 damageZombie(boxTarget, 26, Math.min(boxTarget.x, p.x + 88), p.footY - 66, true, "#ffe082", 4);
@@ -1949,7 +2904,19 @@
         continue;
       }
 
-      // ==================== 哥哥 JACKEYLOVE (SAKIKO 3-LANE SIMULTANEOUS SYMPHONY + 1% CHARM!) ====================
+      // ==================== 小奶油 CREME (PURE ACTIVE YONE E+R — NO BASIC ATTACK!) ====================
+      if (p.kind === "creme") {
+        if (!p.cremeCasting && p.cremeCd > 0) {
+          p.cremeCd = Math.max(0, p.cremeCd - dt);
+          if (p.cremeCd === 0) {
+            // Subtle crisp blade-ready ring when 35s charge finishes!
+            spawnShockwaveRing(p.x, p.footY - 6, "rgba(255, 82, 98, 0.72)");
+          }
+        }
+        continue;
+      }
+
+      // ==================== 哥哥 JACKEYLOVE (SAKIKO 3-LANE SIMULTANEOUS SYMPHONY + 0.5% CHARM!) ====================
       if (p.kind === "jkl") {
         if (p.jklSingGlow > 0) p.jklSingGlow = Math.max(0, p.jklSingGlow - dt);
         if (p.beingPulled) continue;
@@ -1980,9 +2947,9 @@
           p.shootTimer = 0.48;
           p.attackAnim = 0.28;
           p.jklSingGlow = 0.36;
-          p.jklShots = ((p.jklShots || 0) + 1) % 4;
+          p.jklShots = ((p.jklShots || 0) + 1) % 8;
           p.jklTargetRow = laneTargets[0].row;
-          SFX.singNote(p.jklShots);
+          SFX.singNote(p.jklShots, p.x);
 
           const startX = p.x + 22;
           const startY = p.footY - 82;
@@ -2015,7 +2982,7 @@
               arcBias,
               bezT: 0,
               bezDur: dur,
-              damage: PEA_DAMAGE,
+              damage: PEA_DAMAGE * 0.75, // 15 DMG per note (-25% balance adjustment!)
               phase: Math.random() * Math.PI * 2 + idx * 1.4,
               glyph: (p.jklShots + idx) % 2 === 0 ? "♫" : "♪",
               trail: [{ x: startX, y: startY }]
@@ -2053,7 +3020,7 @@
           p.shotsInCycle = 0;
           p.stealthStrikeAnim = 0.68;
           p.shootTimer = p.shootInterval + 0.35;
-          SFX.stealthSlash();
+          SFX.stealthSlash(p.x);
           spawnSmokeCloud(p.x, p.footY - 45, 14, "rgba(132, 255, 255, 0.75)");
 
           state.projectiles.push({
@@ -2062,14 +3029,14 @@
             x: p.x + 48,
             y: p.footY - 58,
             vx: 580,
-            damage: PEA_DAMAGE * 3,
+            damage: PEA_DAMAGE * 5, // 5x normal damage (100 DMG) on stealth shuriken!
             rot: 0
           });
         } else {
           p.attackAnim = 0.34;
           p.shootTimer = p.shootInterval;
           p.shotsInCycle++;
-          SFX.shootBaby();
+          SFX.shootBaby(p.x);
 
           state.projectiles.push({
             kind: "baby",
@@ -2085,7 +3052,7 @@
             setTimeout(() => {
               if (p.hp > 0 && state.plants.includes(p)) {
                 p.stealthed = true;
-                SFX.smokeShroud();
+                SFX.smokeShroud(p.x);
                 spawnSmokeCloud(p.x, p.footY - 48, 16, null);
               }
             }, 240);
@@ -2198,13 +3165,13 @@
       if (hitZ) {
         const isHeavy = pr.kind === "akali_blade";
         if (isNote) {
-          // 1% chance on each note hit to trigger 魅惑 (Hypno-Charm)!
+          // 0.5% chance on each note hit to trigger 魅惑 (Hypno-Charm)!
           const procCharm =
             !hitZ.charmed &&
             !hitZ.headless &&
             !hitZ.knockedOut &&
             hitZ.reviveState !== "reviving" &&
-            Math.random() < 0.01;
+            Math.random() < 0.005;
 
           // Authentic Arknights Sakiko X-cross diamond sonic slash burst (真音斩)!
           state.particles.push({
@@ -2265,12 +3232,12 @@
               hitZ.eTargetPlant = null;
             }
             hitZ.eState = "none";
-            SFX.charmConvert();
+            SFX.charmConvert(hitZ.x);
             spawnShockwaveRing(hitZ.x, hitZ.footY - 38, "rgba(255, 105, 198, 0.95)");
             maybeSpawnVictoryCup(hitZ.x, hitZ.footY);
           }
         } else {
-          SFX.splat(isHeavy);
+          SFX.splat(isHeavy, hitZ.x);
           damageZombie(
             hitZ,
             pr.damage,
@@ -2346,12 +3313,159 @@
       }
     }
 
-    // Update Zombies (Normal, IG Flag, and TheShy Mordekaiser!)
+    // Update Zombies (Normal, IG Flag, TheShy Mordekaiser, and TheShy Sion!)
+    // First update 小奶油 Creme's Yone E+R active skill sequences!
+    for (let i = state.cremeSkills.length - 1; i >= 0; i--) {
+      const sk = state.cremeSkills[i];
+      sk.elapsed += dt;
+
+      // Phase 1: E+R Channeling wind sparks along lane
+      if (sk.elapsed < sk.tDashStart) {
+        sk.spiritX = sk.originX;
+        if (Math.random() < dt * 36) {
+          const rx = sk.originX + Math.random() * (sk.endX - sk.originX);
+          state.particles.push({
+            kind: "spark",
+            x: rx,
+            y: sk.footY - 20 + (Math.random() * 68 - 34),
+            vx: -140 - Math.random() * 120,
+            vy: (Math.random() - 0.5) * 40,
+            drag: 0.92,
+            r: 2.2,
+            len: 15,
+            color: Math.random() < 0.65 ? "#ff2a48" : "#d8f3ff",
+            life: 0.22,
+            maxLife: 0.22
+          });
+        }
+      } else if (sk.elapsed < sk.tDashEnd) {
+        // Phase 2: Lightning Blink-Dash straight down the entire lane!
+        const u = Math.min(1, (sk.elapsed - sk.tDashStart) / (sk.tDashEnd - sk.tDashStart));
+        const ease = 1 - Math.pow(1 - u, 3);
+        sk.spiritX = sk.originX + (sk.endX - sk.originX) * ease;
+        if (sk.afterimages.length < 7 && Math.random() < 0.85) {
+          sk.afterimages.push({ x: sk.spiritX, life: 0.34, maxLife: 0.34 });
+        }
+        if (!sk.slashed && u >= 0.32) {
+          sk.slashed = true;
+          SFX.cremeSlash();
+          state.shakeMag = Math.max(state.shakeMag, 6.2);
+          state.shakeTime = Math.max(state.shakeTime, 0.22);
+
+          // Mark & momentarily suspend EVERY enemy zombie in that lane!
+          for (const z of state.zombies) {
+            if (
+              z.row === sk.row &&
+              !z.charmed &&
+              !z.headless &&
+              !z.knockedOut &&
+              z.reviveState !== "reviving" &&
+              z.x >= sk.originX - 46 &&
+              z.x <= 1355
+            ) {
+              z.cremeStun = 0.68;
+              z.hitFlash = 0.22;
+              z.hitRecoil = 1.0;
+              z.x = Math.min(1320, z.x + 18); // Classic Yone R slight pull-bunch!
+              if (z.eTargetPlant) {
+                z.eTargetPlant.beingPulled = false;
+                z.eTargetPlant = null;
+                z.eState = "none";
+              }
+              sk.markedZombies.push(z);
+              spawnSplat(z.x, z.footY - 58, "#ff2a48", 9, 4.6);
+              spawnSplat(z.x, z.footY - 54, "#dff6ff", 6, 3.6);
+            }
+          }
+        }
+      } else if (sk.elapsed < sk.tSnapStart) {
+        // Phase 3: Iconic Crossed-Blade Spirit Finisher Hold at far right!
+        sk.spiritX = sk.endX;
+        if (Math.random() < dt * 22) {
+          const tx = sk.originX + Math.random() * (sk.endX - sk.originX);
+          state.particles.push({
+            kind: "spark",
+            x: tx,
+            y: sk.footY - 46 + (Math.random() * 18 - 9),
+            vx: (Math.random() - 0.5) * 45,
+            vy: -45 - Math.random() * 55,
+            drag: 0.94,
+            r: 2.0,
+            len: 9,
+            color: Math.random() < 0.7 ? "#ff1f42" : "#ffcf66",
+            life: 0.26,
+            maxLife: 0.26
+          });
+        }
+      } else if (sk.elapsed < sk.tDetonate) {
+        // Phase 4: E Supersonic Spirit Snapback Along Tether!
+        const u = Math.min(1, (sk.elapsed - sk.tSnapStart) / (sk.tDetonate - sk.tSnapStart));
+        const ease = u * u * u;
+        sk.spiritX = sk.endX + (sk.originX - sk.endX) * ease;
+        if (Math.random() < 0.85) {
+          sk.afterimages.push({ x: sk.spiritX, life: 0.22, maxLife: 0.22 });
+        }
+      } else {
+        // Phase 5: Spirit Reunited -> SIMULTANEOUS AZAKANA MARK DETONATION (1800 DMG Execution Cap!)
+        sk.spiritX = sk.originX;
+        if (!sk.detonated) {
+          sk.detonated = true;
+          if (sk.plant) sk.plant.cremeCasting = false;
+          SFX.cremeDetonate(sk.originX);
+          state.shakeMag = Math.max(state.shakeMag, 8.5);
+          state.shakeTime = Math.max(state.shakeTime, 0.30);
+          spawnShockwaveRing(sk.originX, sk.footY - 12, "rgba(255, 58, 78, 0.95)");
+
+          // Also catch any enemy zombie that wandered into the lane before detonation
+          const targets = new Set(sk.markedZombies);
+          for (const z of state.zombies) {
+            if (
+              z.row === sk.row &&
+              !z.charmed &&
+              !z.headless &&
+              !z.knockedOut &&
+              z.x >= sk.originX - 46 &&
+              z.x <= 1355
+            ) {
+              targets.add(z);
+            }
+          }
+
+          targets.forEach((z) => {
+            if (!state.zombies.includes(z) || z.headless || z.knockedOut) return;
+            sk.detonatePoints.push({ x: z.x, footY: z.footY });
+            z.cremeStun = 0;
+            // Execute up to CREME_EXECUTE_CAP (1800 DMG): wipes Normal, Flag, Morde, Sion P1/P2;
+            // future >1800 HP mega-bosses survive with remaining HP!
+            damageZombie(z, CREME_EXECUTE_CAP, z.x, z.footY - 58, true, "#ff2a48", 6);
+            spawnShockwaveRing(z.x, z.footY - 12, "rgba(255, 42, 72, 0.96)");
+            spawnSplat(z.x, z.footY - 60, "#ff2a48", 12, 5.4);
+            spawnSplat(z.x, z.footY - 56, "#ffe49e", 8, 4.2);
+          });
+        }
+      }
+
+      // Tick afterimages
+      for (let a = sk.afterimages.length - 1; a >= 0; a--) {
+        sk.afterimages[a].life -= dt;
+        if (sk.afterimages[a].life <= 0) sk.afterimages.splice(a, 1);
+      }
+
+      if (sk.elapsed >= sk.totalDur) {
+        if (sk.plant) sk.plant.cremeCasting = false;
+        state.cremeSkills.splice(i, 1);
+      }
+    }
+
     for (let i = state.zombies.length - 1; i >= 0; i--) {
       const z = state.zombies[i];
       if (z.hitFlash > 0) z.hitFlash = Math.max(0, z.hitFlash - dt);
       if (z.hitRecoil > 0) z.hitRecoil = Math.max(0, z.hitRecoil - dt * 5.8);
       if (z.eCooldown > 0) z.eCooldown = Math.max(0, z.eCooldown - dt);
+      if (z.cremeStun > 0) {
+        z.cremeStun = Math.max(0, z.cremeStun - dt);
+        continue;
+      }
 
       if (z.knockedOut) {
         z.x += z.vx * dt;
@@ -2392,13 +3506,13 @@
           });
         }
         if (z.reviveTimer <= 0) {
-          // Resurrect into Phase 2: 200 HP (same as Normal Zombie!), 2x move speed, 2x attack speed!
+          // Resurrect into Phase 2: 200 HP (same as Normal Zombie!), 4x move speed (2x faster!), 2x attack speed!
           z.reviveState = "revived";
           z.hp = 200;
           z.maxHp = 200;
-          z.cycleRate = 3.00 * (0.94 + Math.random() * 0.12); // 2x Normal Zombie speed!
+          z.cycleRate = 6.00 * (0.94 + Math.random() * 0.12); // 4x Normal Zombie sprint speed!
           z.biteTimer = 0.14;
-          SFX.sionReviveBurst();
+          SFX.sionReviveBurst(z.x);
           state.shakeMag = Math.max(state.shakeMag, 5.5);
           state.shakeTime = Math.max(state.shakeTime, 0.24);
           spawnShockwaveRing(z.x, z.footY - 8, "rgba(255, 52, 52, 0.96)");
@@ -2793,14 +3907,35 @@
                 ctx.fillRect(rc.x + 2, rc.y + 2, rc.w - 4, rc.h - 4);
               }
             }
+          } else if (heroDef.id === "creme") {
+            // Show Yone Fate Sealed full-lane execution corridor when placing Creme!
+            for (let c = col; c < COLS; c++) {
+              const rc = getCellRect(row, c);
+              ctx.fillStyle = "rgba(220, 32, 56, 0.18)";
+              ctx.fillRect(rc.x + 2, rc.y + 8, rc.w - 4, rc.h - 16);
+            }
+            const endCell = getCellRect(row, COLS - 1);
+            ctx.strokeStyle = "rgba(255, 72, 92, 0.65)";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cell.cx, cell.y + 12);
+            ctx.lineTo(endCell.x + endCell.w, cell.y + 12);
+            ctx.moveTo(cell.cx, cell.y + cell.h - 12);
+            ctx.lineTo(endCell.x + endCell.w, cell.y + cell.h - 12);
+            ctx.stroke();
           }
-          ctx.strokeStyle = heroDef.id === "jkl" ? "rgba(140, 178, 255, 0.85)" : "rgba(10, 200, 185, 0.55)";
+          ctx.strokeStyle =
+            heroDef.id === "jkl"
+              ? "rgba(140, 178, 255, 0.85)"
+              : heroDef.id === "creme"
+                ? "rgba(255, 78, 96, 0.90)"
+                : "rgba(10, 200, 185, 0.55)";
           ctx.lineWidth = 2;
           ctx.strokeRect(cell.x + 4, cell.y + 4, cell.w - 8, cell.h - 8);
           ctx.globalAlpha = 0.56;
           const spr = heroDef.id === "bin" && images.bin_back ? images.bin_back : images[heroDef.spriteKey];
-          const w = heroDef.id === "uzi" ? 96 : heroDef.id === "bin" ? 104 : heroDef.id === "jkl" ? 100 : 112;
-          const h = heroDef.id === "uzi" ? 136 : heroDef.id === "bin" ? 128 : heroDef.id === "jkl" ? 136 : 114;
+          const w = heroDef.id === "uzi" ? 96 : heroDef.id === "bin" ? 104 : heroDef.id === "jkl" ? 100 : heroDef.id === "creme" ? 106 : 112;
+          const h = heroDef.id === "uzi" ? 136 : heroDef.id === "bin" ? 128 : heroDef.id === "jkl" ? 136 : heroDef.id === "creme" ? 142 : 114;
           ctx.drawImage(spr, cell.cx - w * 0.5, cell.footY - h + 8, w, h);
           ctx.restore();
         } else if (state.selectedTool === "shovel" && existing) {
@@ -2817,6 +3952,47 @@
           const isArmor = existing.stance === "armor";
           ctx.strokeStyle = isArmor ? "rgba(255, 213, 79, 0.72)" : "rgba(10, 200, 185, 0.78)";
           ctx.lineWidth = 2;
+          chamferPath(ctx, cell.x + 5, cell.y + 5, cell.w - 10, cell.h - 10, 8);
+          ctx.stroke();
+          ctx.restore();
+        } else if (!state.selectedTool && existing && existing.kind === "creme" && existing.cremeCd <= 0 && !existing.cremeCasting) {
+          // Sleek Crimson-Obsidian Yone E+R Targeting Corridor when hovering a READY Creme!
+          ctx.save();
+          const endCell = getCellRect(row, COLS - 1);
+          const x0 = cell.cx;
+          const x1 = endCell.x + endCell.w + 40;
+          const pulse = 0.72 + Math.sin(state.time * 7.5) * 0.22;
+          const g = ctx.createLinearGradient(x0, 0, x1, 0);
+          g.addColorStop(0, `rgba(255, 36, 64, ${0.26 * pulse})`);
+          g.addColorStop(0.55, `rgba(18, 8, 16, ${0.24 * pulse})`);
+          g.addColorStop(1, `rgba(255, 36, 64, ${0.06 * pulse})`);
+          ctx.fillStyle = g;
+          ctx.fillRect(x0, cell.y + 10, x1 - x0, cell.h - 20);
+
+          // Twin converging crimson blade rails
+          ctx.strokeStyle = `rgba(255, 68, 92, ${0.82 * pulse})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x0, cell.y + 11);
+          ctx.lineTo(x1, cell.y + 11);
+          ctx.moveTo(x0, cell.y + cell.h - 11);
+          ctx.lineTo(x1, cell.y + cell.h - 11);
+          ctx.stroke();
+
+          // Central silver steel sightline
+          ctx.strokeStyle = `rgba(220, 244, 255, ${0.42 * pulse})`;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([12, 10]);
+          ctx.lineDashOffset = -state.time * 65;
+          ctx.beginPath();
+          ctx.moveTo(x0 + 10, cell.cy);
+          ctx.lineTo(x1, cell.cy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Active Hextech chamfered click border around Creme
+          ctx.strokeStyle = "rgba(255, 212, 128, 0.92)";
+          ctx.lineWidth = 2.2;
           chamferPath(ctx, cell.x + 5, cell.y + 5, cell.w - 10, cell.h - 10, 8);
           ctx.stroke();
           ctx.restore();
@@ -3319,6 +4495,139 @@
           const w = 104;
           const h = 142;
           ctx.drawImage(images.jkl_normal, -w * 0.5, -h + 9, w, h);
+        }
+      } else if (p.kind === "creme") {
+        // ==================== 小奶油 CREME (YONE E+R ACTIVE ULTIMATE HERO) ====================
+        const isReady = p.cremeCd <= 0 && !p.cremeCasting;
+        const w = 112;
+        const h = 149;
+
+        if (p.cremeCasting) {
+          // Anchored E Spirit Husk + Rotating Scarlet Azakana Floor Seal!
+          ctx.save();
+          ctx.scale(1, 0.34);
+          ctx.rotate(state.time * 2.8);
+          ctx.strokeStyle = "rgba(255, 36, 62, 0.92)";
+          ctx.lineWidth = 4.2;
+          ctx.beginPath();
+          ctx.arc(0, 0, 44, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(255, 214, 140, 0.85)";
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.arc(0, 0, 32, 0, Math.PI * 2);
+          ctx.stroke();
+          // Azakana 4-point seal blades
+          for (let k = 0; k < 4; k++) {
+            const a = (k * Math.PI) / 2;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a) * 26, Math.sin(a) * 26);
+            ctx.lineTo(Math.cos(a) * 52, Math.sin(a) * 52);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Ethereal anchored Spirit Husk silhouette
+          if (images.creme_spirit) {
+            ctx.save();
+            ctx.globalAlpha = 0.72 + Math.sin(state.time * 16) * 0.14;
+            ctx.translate(0, -3 + Math.sin(state.time * 7) * 2.5);
+            ctx.drawImage(images.creme_spirit, -w * 0.5, -h + 12, w, h);
+            ctx.restore();
+          }
+        } else {
+          // Poised idle breathing
+          const sway = Math.sin(p.swayPhase * 1.1) * 0.025;
+          const bob = Math.sin(p.swayPhase * 2.2) * 1.5;
+
+          // Floor Pedestal Readiness / Radial Cooldown Indicator (sleek, integrated, zero clutter!)
+          if (isReady) {
+            const pulse = 0.65 + Math.sin(state.time * 5.2) * 0.35;
+            // Subtle radiant scarlet-gold ready ring under stage pedestal
+            ctx.save();
+            ctx.scale(1, 0.32);
+            ctx.strokeStyle = `rgba(255, 58, 82, ${0.72 * pulse})`;
+            ctx.lineWidth = 4.0;
+            ctx.shadowColor = "rgba(255, 36, 64, 0.9)";
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.arc(0, 0, 44 + (1 - pulse) * 5, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            // Sleek radial charge progress arc on the ground ring (0% -> 100%)
+            const prog = Math.max(0, Math.min(1, 1 - p.cremeCd / (p.cremeCdMax || 15)));
+            ctx.save();
+            ctx.scale(1, 0.33);
+            ctx.strokeStyle = "rgba(20, 24, 34, 0.75)";
+            ctx.lineWidth = 6.0;
+            ctx.beginPath();
+            ctx.arc(0, 0, 43, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = "rgba(235, 92, 98, 0.92)";
+            ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, 43, -Math.PI * 0.5, -Math.PI * 0.5 + prog * Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.translate(0, bob);
+          ctx.rotate(sway);
+          if (images.creme_normal) {
+            if (!isReady) {
+              ctx.filter = "brightness(0.84) saturate(0.82)";
+            } else {
+              ctx.filter = "drop-shadow(0 0 8px rgba(255, 62, 84, 0.38))";
+            }
+            ctx.drawImage(images.creme_normal, -w * 0.5, -h + 12, w, h);
+          }
+          ctx.restore();
+
+          // Orbiting Dual-Blade Spirit Sparks (Crimson Azakana + Cold Steel) when READY!
+          if (isReady) {
+            for (let orb = 0; orb < 2; orb++) {
+              const ang = state.time * 3.1 + orb * Math.PI;
+              const ox = Math.cos(ang) * 38;
+              const oy = -42 + Math.sin(ang) * 14;
+              ctx.save();
+              ctx.fillStyle = orb === 0 ? "#ff2e4d" : "#d8f5ff";
+              ctx.shadowColor = orb === 0 ? "#ff1f42" : "#7ee6ff";
+              ctx.shadowBlur = 10;
+              drawDiamond(ctx, ox, oy, 4.2, 6.5, orb === 0 ? "#ff405e" : "#e6faff");
+              ctx.restore();
+            }
+            // Crisp compact ready emblem at pedestal front lip
+            ctx.save();
+            ctx.fillStyle = "rgba(26, 8, 14, 0.90)";
+            ctx.strokeStyle = "#f2c879";
+            ctx.lineWidth = 1.2;
+            chamferPath(ctx, -22, 4, 44, 16, 4);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#ffe5a3";
+            ctx.font = '800 9.5px "Microsoft YaHei", sans-serif';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("E+R 就绪", 0, 12.2);
+            ctx.restore();
+          } else {
+            // Compact cooldown timer badge right on pedestal front lip
+            ctx.save();
+            ctx.fillStyle = "rgba(12, 16, 26, 0.88)";
+            ctx.strokeStyle = "rgba(200, 170, 110, 0.65)";
+            ctx.lineWidth = 1.1;
+            chamferPath(ctx, -18, 4, 36, 15, 4);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#d9c6a3";
+            ctx.font = '700 10px "Segoe UI", sans-serif';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(`${Math.ceil(p.cremeCd)}s`, 0, 11.8);
+            ctx.restore();
+          }
         }
       } else if (p.stealthStrikeAnim > 0) {
         const t = 1 - p.stealthStrikeAnim / 0.68;
@@ -4425,6 +5734,43 @@
       }
     }
 
+    // 1b. Concise In-Game Card Click Tooltip Strip (appears cleanly right under the seed deck!)
+    const tipHeroId = HERO_DEFS[state.selectedTool]
+      ? state.selectedTool
+      : state.cardTipTimer > 0 && HERO_DEFS[state.cardTipHero]
+        ? state.cardTipHero
+        : null;
+    if (tipHeroId) {
+      const tDef = HERO_DEFS[tipHeroId];
+      const titleStr = `【${tDef.shortName}】`;
+      const descStr = tDef.briefTip;
+      ctx.save();
+      ctx.font = '800 13px "Microsoft YaHei", sans-serif';
+      const tw1 = ctx.measureText(titleStr).width;
+      ctx.font = '600 12.5px "Microsoft YaHei", sans-serif';
+      const tw2 = ctx.measureText(descStr).width;
+      const boxX = 136;
+      const boxY = 124;
+      const boxW = Math.max(240, tw1 + tw2 + 30);
+      const boxH = 30;
+      ctx.fillStyle = "rgba(7, 14, 28, 0.90)";
+      chamferPath(ctx, boxX, boxY, boxW, boxH, 6);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(200, 170, 110, 0.78)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#ffe29a";
+      ctx.font = '800 13px "Microsoft YaHei", sans-serif';
+      ctx.fillText(titleStr, boxX + 12, boxY + boxH * 0.5);
+      ctx.fillStyle = "#f0e6d2";
+      ctx.font = '600 12.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText(descStr, boxX + 14 + tw1, boxY + boxH * 0.5);
+      ctx.restore();
+    }
+
     // 2. Hextech Shovel Module
     const shHover = inRect(state.mouseX, state.mouseY, UI_SHOVEL);
     const shActive = state.selectedTool === "shovel";
@@ -4882,6 +6228,320 @@
     }
   }
 
+  // ==================== 小奶油 CREME: YONE E+R CINEMATIC VFX RENDERER ====================
+  function drawYoneCrossedBlades(ctx, x, y, scale, alpha, crossed = true) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+    // Blade 1: Cold Steel Katana (Silver-Cyan)
+    ctx.save();
+    ctx.rotate(crossed ? -0.58 : -0.22);
+    const gSteel = ctx.createLinearGradient(-56, 0, 56, 0);
+    gSteel.addColorStop(0, "rgba(150, 210, 245, 0.0)");
+    gSteel.addColorStop(0.25, "#b8e9ff");
+    gSteel.addColorStop(0.75, "#ffffff");
+    gSteel.addColorStop(1, "rgba(210, 245, 255, 0.0)");
+    ctx.fillStyle = gSteel;
+    ctx.shadowColor = "#7fe0ff";
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(-58, 0);
+    ctx.quadraticCurveTo(0, -6.5, 62, 0);
+    ctx.quadraticCurveTo(0, 3.2, -58, 0);
+    ctx.fill();
+    ctx.restore();
+
+    // Blade 2: Azakana Demon Katana (Molten Crimson-Obsidian)
+    ctx.save();
+    ctx.rotate(crossed ? 0.58 : 0.22);
+    const gRed = ctx.createLinearGradient(-58, 0, 58, 0);
+    gRed.addColorStop(0, "rgba(180, 12, 34, 0.0)");
+    gRed.addColorStop(0.25, "#ff1e42");
+    gRed.addColorStop(0.72, "#ff99a8");
+    gRed.addColorStop(1, "rgba(255, 42, 72, 0.0)");
+    ctx.fillStyle = gRed;
+    ctx.shadowColor = "#ff1439";
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.moveTo(-60, 0);
+    ctx.quadraticCurveTo(0, -7.2, 66, 0);
+    ctx.quadraticCurveTo(0, 3.5, -60, 0);
+    ctx.fill();
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawAzakanaMark(ctx, x, y, pulse, tighten = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    const sc = (1.05 - tighten * 0.26) * (0.95 + Math.sin(pulse * 12) * 0.08);
+    ctx.scale(sc, sc);
+
+    // Dark obsidian aura behind mark
+    const rg = ctx.createRadialGradient(0, 0, 2, 0, 0, 26);
+    rg.addColorStop(0, "rgba(255, 26, 56, 0.78)");
+    rg.addColorStop(0.55, "rgba(140, 8, 28, 0.45)");
+    rg.addColorStop(1, "rgba(20, 0, 8, 0)");
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.arc(0, 0, 26, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Horned Azakana Demon Mask Diamond Crest (Signature Yone E Mark!)
+    ctx.shadowColor = "#ff1f42";
+    ctx.shadowBlur = 12;
+    ctx.strokeStyle = "#ff2b4d";
+    ctx.fillStyle = "#1a050c";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(0, -18);
+    ctx.lineTo(13, -4);
+    ctx.lineTo(0, 18);
+    ctx.lineTo(-13, -4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Twin sweeping crimson demon horns
+    ctx.strokeStyle = "#ff5c77";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-10, -8);
+    ctx.quadraticCurveTo(-22, -16, -15, -26);
+    ctx.moveTo(10, -8);
+    ctx.quadraticCurveTo(22, -16, 15, -26);
+    ctx.stroke();
+
+    // Glowing golden-white vertical slit eye in center
+    ctx.fillStyle = "#fff1c2";
+    ctx.beginPath();
+    ctx.moveTo(0, -10);
+    ctx.lineTo(3.5, 0);
+    ctx.lineTo(0, 10);
+    ctx.lineTo(-3.5, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCremeSkills() {
+    for (const sk of state.cremeSkills) {
+      const cy = sk.footY - 48;
+      const laneW = sk.endX - sk.originX;
+
+      // 1. Fate Sealed Dual-Rail Ink Corridor (Phase 1 -> Phase 3)
+      if (sk.elapsed < sk.tSnapStart + 0.12) {
+        ctx.save();
+        let corrAlpha = 1.0;
+        if (sk.elapsed < sk.tDashStart) {
+          corrAlpha = Math.min(1, sk.elapsed / 0.18);
+        } else if (sk.elapsed > sk.tDashEnd) {
+          corrAlpha = Math.max(0, 1 - (sk.elapsed - sk.tDashEnd) / 0.44);
+        }
+        const halfH = sk.elapsed < sk.tDashStart
+          ? 44 - (sk.elapsed / sk.tDashStart) * 10
+          : 36;
+
+        // Deep obsidian ink shadow strip
+        const gLane = ctx.createLinearGradient(sk.originX, 0, sk.endX, 0);
+        gLane.addColorStop(0, `rgba(14, 4, 12, ${corrAlpha * 0.68})`);
+        gLane.addColorStop(0.5, `rgba(92, 6, 22, ${corrAlpha * 0.56})`);
+        gLane.addColorStop(1, `rgba(255, 28, 56, ${corrAlpha * 0.16})`);
+        ctx.fillStyle = gLane;
+        ctx.fillRect(sk.originX - 18, cy - halfH, laneW + 36, halfH * 2);
+
+        // Twin razor crimson outer rails
+        ctx.strokeStyle = `rgba(255, 38, 66, ${corrAlpha * 0.94})`;
+        ctx.shadowColor = "#ff1838";
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(sk.originX - 14, cy - halfH);
+        ctx.lineTo(sk.endX + 18, cy - halfH);
+        ctx.moveTo(sk.originX - 14, cy + halfH);
+        ctx.lineTo(sk.endX + 18, cy + halfH);
+        ctx.stroke();
+
+        // Central silver-steel blade guideline + Ionian chevron ticks
+        ctx.strokeStyle = `rgba(225, 246, 255, ${corrAlpha * 0.85})`;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(sk.originX, cy);
+        ctx.lineTo(sk.endX, cy);
+        ctx.stroke();
+
+        const chevCount = Math.max(4, Math.floor(laneW / 120));
+        for (let k = 0; k < chevCount; k++) {
+          const cx = sk.originX + ((k + 0.5) / chevCount) * laneW + ((sk.elapsed * 260) % 120) - 60;
+          if (cx < sk.originX || cx > sk.endX) continue;
+          ctx.strokeStyle = `rgba(255, 110, 128, ${corrAlpha * 0.55})`;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(cx - 12, cy - halfH * 0.62);
+          ctx.lineTo(cx + 12, cy);
+          ctx.lineTo(cx - 12, cy + halfH * 0.62);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 2. Twin Colossal Steel + Crimson Diagonal X-Cross Slash Wave (Phase 2 -> Phase 3)
+      if (sk.elapsed >= sk.tDashStart && sk.elapsed <= sk.tSnapStart) {
+        const dashProg = Math.min(1, (sk.elapsed - sk.tDashStart) / (sk.tDashEnd - sk.tDashStart));
+        const fade = sk.elapsed <= sk.tDashEnd ? 1.0 : Math.max(0, 1 - (sk.elapsed - sk.tDashEnd) / 0.34);
+        if (fade > 0.02) {
+          ctx.save();
+          const tipX = sk.originX + laneW * dashProg;
+          // Crimson Azakana Slash Ribbon
+          ctx.shadowColor = "#ff183c";
+          ctx.shadowBlur = 22;
+          ctx.strokeStyle = `rgba(255, 32, 62, ${fade * 0.96})`;
+          ctx.lineWidth = 18 * fade;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(sk.originX - 10, cy + 20);
+          ctx.quadraticCurveTo((sk.originX + tipX) * 0.5, cy - 38, tipX + 24, cy - 16);
+          ctx.stroke();
+
+          // Cold Steel Silver Counter-Slash Ribbon
+          ctx.shadowColor = "#92ecff";
+          ctx.shadowBlur = 18;
+          ctx.strokeStyle = `rgba(232, 250, 255, ${fade * 0.94})`;
+          ctx.lineWidth = 11 * fade;
+          ctx.beginPath();
+          ctx.moveTo(sk.originX - 10, cy - 18);
+          ctx.quadraticCurveTo((sk.originX + tipX) * 0.5, cy + 32, tipX + 24, cy + 14);
+          ctx.stroke();
+
+          // Hot white razor core
+          ctx.strokeStyle = `rgba(255, 255, 255, ${fade * 0.92})`;
+          ctx.lineWidth = 3.5 * fade;
+          ctx.beginPath();
+          ctx.moveTo(sk.originX, cy);
+          ctx.lineTo(tipX + 20, cy);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // 3. Signature Braided Black-Red Spirit Tether (黑红灵链) from Anchored Husk -> Spirit Form!
+      if (sk.elapsed >= sk.tDashStart && sk.elapsed < sk.tDetonate && Math.abs(sk.spiritX - sk.originX) > 12) {
+        ctx.save();
+        const x0 = sk.originX;
+        const x1 = sk.spiritX;
+        const dist = x1 - x0;
+        const segs = 38;
+        const tWave = sk.elapsed * 14;
+
+        // Outer dark obsidian ink braid
+        ctx.strokeStyle = "rgba(12, 2, 10, 0.88)";
+        ctx.lineWidth = 9.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (let s = 0; s <= segs; s++) {
+          const u = s / segs;
+          const env = Math.sin(u * Math.PI);
+          const px = x0 + dist * u;
+          const py = cy + 4 + Math.sin(u * 14 - tWave) * 11 * env;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Strand A: Vibrant neon crimson ribbon
+        ctx.shadowColor = "#ff183a";
+        ctx.shadowBlur = 14;
+        ctx.strokeStyle = "rgba(255, 28, 62, 0.96)";
+        ctx.lineWidth = 4.2;
+        ctx.beginPath();
+        for (let s = 0; s <= segs; s++) {
+          const u = s / segs;
+          const env = Math.sin(u * Math.PI);
+          const px = x0 + dist * u;
+          const py = cy + 4 + Math.sin(u * 14 - tWave) * 11 * env;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Strand B: Counter-phased dark crimson-gold energy thread
+        ctx.strokeStyle = "rgba(255, 130, 148, 0.82)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let s = 0; s <= segs; s++) {
+          const u = s / segs;
+          const env = Math.sin(u * Math.PI);
+          const px = x0 + dist * u;
+          const py = cy + 4 - Math.sin(u * 14 - tWave + 0.9) * 8.5 * env;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. Spirit Afterimages & Dashing Yone Spirit Form (Phase 2 -> Phase 4)
+      if (images.creme_spirit) {
+        const sw = 112, sh = 149;
+        for (const af of sk.afterimages) {
+          const a = Math.max(0, af.life / af.maxLife);
+          ctx.save();
+          ctx.globalAlpha = a * 0.45;
+          ctx.translate(af.x, sk.footY);
+          ctx.drawImage(images.creme_spirit, -sw * 0.5, -sh + 12, sw, sh);
+          ctx.restore();
+        }
+        if (sk.elapsed >= sk.tDashStart && sk.elapsed < sk.tDetonate) {
+          ctx.save();
+          ctx.translate(sk.spiritX, sk.footY);
+          const isHolding = sk.elapsed >= sk.tDashEnd && sk.elapsed < sk.tSnapStart;
+          const lean = sk.elapsed < sk.tDashEnd ? 0.24 : sk.elapsed >= sk.tSnapStart ? -0.26 : 0.08;
+          ctx.rotate(lean);
+          ctx.drawImage(images.creme_spirit, -sw * 0.5, -sh + 12, sw, sh);
+          // Iconic Crossed Steel + Crimson Dual Katanas in Spirit Form!
+          drawYoneCrossedBlades(ctx, 10, -64, isHolding ? 1.15 : 0.95, 0.95, isHolding);
+          ctx.restore();
+        }
+      }
+
+      // 5. Floating Azakana Execution Marks Over Every Struck Zombie (Before Detonation!)
+      if (sk.slashed && !sk.detonated) {
+        const tighten = sk.elapsed >= sk.tSnapStart
+          ? (sk.elapsed - sk.tSnapStart) / (sk.tDetonate - sk.tSnapStart)
+          : 0;
+        for (const z of sk.markedZombies) {
+          if (!state.zombies.includes(z) || z.headless || z.knockedOut) continue;
+          drawAzakanaMark(ctx, z.x, z.footY - 96, sk.elapsed, tighten);
+        }
+      }
+
+      // 6. Phase 5: SIMULTANEOUS AZAKANA MARK DETONATION PILLARS & GIANT X-SLASHES!
+      if (sk.detonated) {
+        const detProg = Math.min(1, (sk.elapsed - sk.tDetonate) / (sk.totalDur - sk.tDetonate));
+        const fade = Math.max(0, 1 - detProg);
+        for (const dp of sk.detonatePoints) {
+          ctx.save();
+          // Towering Crimson-Gold Vertical Soul Pillar
+          const pilW = (28 + detProg * 24) * fade;
+          const pilH = 220 * (0.65 + detProg * 0.45);
+          const pg = ctx.createLinearGradient(dp.x, dp.footY, dp.x, dp.footY - pilH);
+          pg.addColorStop(0, `rgba(255, 224, 148, ${fade * 0.95})`);
+          pg.addColorStop(0.35, `rgba(255, 32, 62, ${fade * 0.90})`);
+          pg.addColorStop(1, "rgba(180, 10, 38, 0)");
+          ctx.fillStyle = pg;
+          ctx.shadowColor = "#ff183c";
+          ctx.shadowBlur = 20;
+          ctx.fillRect(dp.x - pilW * 0.5, dp.footY - pilH, pilW, pilH);
+
+          // Giant Sharp X-Cross Execution Slash Burst
+          drawYoneCrossedBlades(ctx, dp.x, dp.footY - 62, 1.3 + detProg * 0.55, fade, true);
+          ctx.restore();
+        }
+      }
+    }
+  }
+
   function render() {
     ctx.save();
     if (state.shakeTime > 0) {
@@ -4904,6 +6564,7 @@
     drawMowers();
     drawPlants();
     drawZombies();
+    drawCremeSkills();
     drawProjectiles();
     drawParticles();
     drawTrophies();

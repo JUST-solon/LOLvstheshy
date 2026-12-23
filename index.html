@@ -88,17 +88,92 @@
               <span class="sign-name">五路钢背</span>
               <span class="sign-meta">5 路 · 钢背兽 Bin</span>
             </button>
-            <button class="lvl-pill wood-sign sign-4 active" data-level="1-4">
+            <button class="lvl-pill wood-sign sign-4" data-level="1-4">
               <span class="sign-code">STAGE 1-4</span>
               <span class="sign-name">歌神战塞恩</span>
               <span class="sign-meta">5 路 · 哥哥 / 塞恩</span>
             </button>
+            <button class="lvl-pill wood-sign sign-5 active" data-level="1-5">
+              <span class="sign-code">STAGE 1-5</span>
+              <span class="sign-name">封尘绝念斩</span>
+              <span class="sign-meta">5 路 · 小奶油 Creme</span>
+            </button>
           </div>
 
-          <button id="btn-start-game" class="adventure-start-btn">
-            <span class="btn-text">开始防守</span>
-            <span class="btn-arrow">▸</span>
-          </button>
+          <div class="title-cta-row">
+            <button id="btn-start-game" class="adventure-start-btn">
+              <span class="btn-text">开始防守</span>
+              <span class="btn-arrow">▸</span>
+            </button>
+            <button id="btn-open-almanac" class="almanac-entry-btn">
+              <span class="btn-text">电竞图鉴 · 姿态解说</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 电竞全图鉴弹窗：特邀史官 姿态 Zz1tai 深度解说 -->
+    <div id="almanac-overlay" class="overlay">
+      <div class="almanac-modal">
+        <div class="almanac-header">
+          <div class="almanac-title-group">
+            <span class="almanac-eyebrow">WORLDS ARCHIVES · 电竞全图鉴</span>
+            <h2 class="almanac-heading">全英雄 &amp; 姜丝档案库</h2>
+          </div>
+          <div class="almanac-tabs">
+            <button class="almanac-tab active" data-tab="heroes">职业选手阵营（植物）</button>
+            <button class="almanac-tab" data-tab="zombies">姜丝大军阵营（僵尸）</button>
+          </div>
+          <button id="btn-close-almanac" class="almanac-close-btn" title="关闭图鉴">✕</button>
+        </div>
+
+        <div class="almanac-body">
+          <div id="almanac-roster" class="almanac-roster"></div>
+
+          <div class="almanac-detail">
+            <div class="detail-hero-banner">
+              <div class="detail-portrait-box">
+                <img id="alm-portrait" alt="" />
+              </div>
+              <div class="detail-title-col">
+                <div class="detail-tag-row">
+                  <span id="alm-stage-badge" class="alm-badge gold">STAGE 1-1</span>
+                  <span id="alm-role-badge" class="alm-badge cyan">核心定位</span>
+                </div>
+                <h3 id="alm-name" class="detail-name">角色名称</h3>
+                <div id="alm-stats" class="detail-stats-row"></div>
+              </div>
+            </div>
+
+            <div class="detail-scroll-area">
+              <div class="detail-section">
+                <div class="section-label">⚡ 全部游戏机制</div>
+                <ul id="alm-mechanics" class="mechanics-list"></ul>
+              </div>
+
+              <div class="detail-section">
+                <div class="section-label">💬 选手名言 &amp; 电竞名梗</div>
+                <div id="alm-quotes" class="quotes-box"></div>
+              </div>
+
+              <div class="detail-section">
+                <div class="section-label">🏆 职业生涯故事</div>
+                <p id="alm-career" class="career-text"></p>
+              </div>
+            </div>
+
+            <!-- 姿态 Zz1tai 专属锐评席 -->
+            <div class="zz1tai-commentary-bar">
+              <div id="zz1tai-avatar-wrap" class="zz1tai-avatar-wrap">
+                <img id="zz1tai-img" alt="姿态 Zz1tai" />
+              </div>
+              <div class="zz1tai-speech">
+                <div class="zz1tai-speaker">特邀电竞史官 · 姿态 Zz1tai 锐评</div>
+                <div id="zz1tai-text" class="zz1tai-text"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

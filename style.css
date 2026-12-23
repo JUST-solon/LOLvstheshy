@@ -182,14 +182,14 @@ body {
 .stage-signposts {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 0;
 }
 
 .wood-sign {
   position: relative;
-  min-width: 158px;
-  padding: 10px 18px 11px;
+  min-width: 146px;
+  padding: 10px 14px 11px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -208,7 +208,8 @@ body {
 .wood-sign.sign-1,
 .wood-sign.sign-2,
 .wood-sign.sign-3,
-.wood-sign.sign-4 {
+.wood-sign.sign-4,
+.wood-sign.sign-5 {
   transform: none;
 }
 
@@ -335,6 +336,409 @@ body {
 
 .adventure-start-btn:hover .btn-arrow {
   transform: translateX(4px);
+}
+
+.title-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.almanac-entry-btn {
+  position: relative;
+  padding: 13px 28px;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #f0e2be;
+  background: rgba(8, 14, 28, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(212, 181, 114, 0.65);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.almanac-entry-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(18, 28, 52, 0.92);
+  border-color: #ffe3a0;
+  color: #ffffff;
+  filter: drop-shadow(0 0 14px rgba(212, 174, 96, 0.4));
+}
+
+.almanac-entry-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ==================== 电竞全图鉴（姿态 Zz1tai 深度解说） ==================== */
+#almanac-overlay {
+  z-index: 50;
+  background: rgba(4, 8, 16, 0.84);
+  backdrop-filter: blur(10px);
+}
+
+.almanac-modal {
+  width: min(1060px, 92%);
+  height: min(636px, 90%);
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(24, 92, 178, 0.24) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(9, 17, 32, 0.98) 0%, rgba(5, 10, 20, 0.99) 100%);
+  border: 2px solid #c8aa6e;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92), inset 0 0 0 1px rgba(200, 170, 110, 0.22);
+  clip-path: polygon(
+    18px 0, calc(100% - 18px) 0,
+    100% 18px, 100% calc(100% - 18px),
+    calc(100% - 18px) 100%, 18px 100%,
+    0 calc(100% - 18px), 0 18px
+  );
+  animation: modalRise 0.24s ease-out;
+}
+
+.almanac-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 24px 12px;
+  border-bottom: 1px solid rgba(200, 170, 110, 0.32);
+  background: rgba(6, 12, 24, 0.72);
+}
+
+.almanac-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.almanac-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  color: #c8aa6e;
+}
+
+.almanac-heading {
+  margin: 1px 0 0;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #f6ecd4;
+}
+
+.almanac-tabs {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.almanac-tab {
+  padding: 7px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #b5aa92;
+  background: rgba(12, 20, 36, 0.85);
+  border: 1px solid rgba(200, 170, 110, 0.35);
+  cursor: pointer;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  transition: all 0.15s ease;
+}
+
+.almanac-tab:hover {
+  color: #fff6dc;
+  border-color: #d8bc82;
+}
+
+.almanac-tab.active {
+  color: #161108;
+  background: linear-gradient(180deg, #f3dca4 0%, #c89b3c 100%);
+  border-color: #ffe7a8;
+}
+
+.almanac-close-btn {
+  width: 34px;
+  height: 34px;
+  background: rgba(16, 26, 44, 0.9);
+  border: 1px solid rgba(200, 170, 110, 0.5);
+  color: #f0e6d2;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.almanac-close-btn:hover {
+  background: rgba(232, 64, 87, 0.28);
+  border-color: #e84057;
+  color: #ffffff;
+}
+
+.almanac-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 278px 1fr;
+}
+
+.almanac-roster {
+  padding: 16px;
+  border-right: 1px solid rgba(200, 170, 110, 0.25);
+  background: rgba(5, 10, 20, 0.55);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  align-content: start;
+  overflow-y: auto;
+}
+
+.roster-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px 9px;
+  background: rgba(10, 18, 34, 0.88);
+  border: 1.5px solid rgba(200, 170, 110, 0.3);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.roster-card:hover {
+  border-color: #d8bc82;
+  background: rgba(18, 30, 54, 0.92);
+  transform: translateY(-2px);
+}
+
+.roster-card.active {
+  border-color: #0ac8b9;
+  background: linear-gradient(180deg, rgba(10, 200, 185, 0.18) 0%, rgba(12, 24, 44, 0.96) 100%);
+  box-shadow: 0 0 16px rgba(10, 200, 185, 0.28);
+}
+
+.roster-card img {
+  width: 78px;
+  height: 92px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+
+.roster-card-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #f3ead4;
+  text-align: center;
+}
+
+.roster-card-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #c8aa6e;
+}
+
+.almanac-detail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 22px 14px;
+  gap: 12px;
+}
+
+.detail-hero-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(200, 170, 110, 0.24);
+}
+
+.detail-portrait-box {
+  width: 96px;
+  height: 104px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(200, 170, 110, 0.16) 0%, rgba(6, 12, 24, 0.85) 75%);
+  border: 1.5px solid rgba(200, 170, 110, 0.45);
+}
+
+.detail-portrait-box img {
+  max-width: 86px;
+  max-height: 94px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.72));
+}
+
+.detail-title-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-tag-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.alm-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border: 1px solid;
+}
+
+.alm-badge.gold {
+  color: #f5df9c;
+  background: rgba(200, 170, 110, 0.15);
+  border-color: rgba(200, 170, 110, 0.55);
+}
+
+.alm-badge.cyan {
+  color: #6ef5ea;
+  background: rgba(10, 200, 185, 0.14);
+  border-color: rgba(10, 200, 185, 0.48);
+}
+
+.detail-name {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+}
+
+.detail-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stat-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f0e6d2;
+  background: rgba(16, 28, 48, 0.9);
+  border: 1px solid rgba(200, 170, 110, 0.35);
+  padding: 3px 9px;
+}
+
+.detail-scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.detail-scroll-area::-webkit-scrollbar {
+  width: 5px;
+}
+.detail-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(200, 170, 110, 0.45);
+  border-radius: 3px;
+}
+
+.detail-section {
+  background: rgba(8, 15, 28, 0.72);
+  border: 1px solid rgba(200, 170, 110, 0.22);
+  padding: 10px 14px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #d8bc82;
+  margin-bottom: 6px;
+}
+
+.mechanics-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #eae2cf;
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+.mechanics-list li + li {
+  margin-top: 3px;
+}
+
+.quotes-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quote-item {
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  color: #ffe8a3;
+  padding-left: 10px;
+  border-left: 2.5px solid #c8aa6e;
+  line-height: 1.5;
+}
+
+.career-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.66;
+  color: #d8d0be;
+}
+
+/* 姿态 Zz1tai 底部锐评栏 */
+.zz1tai-commentary-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, rgba(200, 170, 110, 0.14) 0%, rgba(12, 22, 42, 0.92) 45%);
+  border: 1.5px solid rgba(200, 170, 110, 0.55);
+}
+
+.zz1tai-avatar-wrap {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+}
+
+.zz1tai-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.zz1tai-avatar-wrap.pop img {
+  animation: krystalDaveTalk 0.45s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+.zz1tai-speech {
+  flex: 1;
+  min-width: 0;
+}
+
+.zz1tai-speaker {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #0ac8b9;
+  margin-bottom: 3px;
+}
+
+.zz1tai-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff6dc;
 }
 
 /* ==================== 英雄联盟全球总决赛 · 海克斯黑金弹窗体系 ==================== */
