@@ -18,8 +18,8 @@
   const daveText = document.getElementById("dave-text");
   const dialogStageTag = document.getElementById("dialog-stage-tag");
 
-  // Perspective grid aligned to painted 1376x726 Front Yard backgrounds
-  const ROW_Y = [166, 267, 374, 486, 600, 724];
+  // Perspective grid pixel-calibrated to PopCap 2.8K HD 1376x726 Front Yard Day backgrounds
+  const ROW_Y = [171, 269, 367, 464, 562, 660];
   const COLS = 9;
   const ROWS = 5;
   const PEA_DAMAGE = 20;           // Normal Zombie = 200 HP (10 Peas), Mordekaiser = 600 HP (30 Peas = 3x)
@@ -263,10 +263,10 @@
   };
 
   function lawnEdgesAtY(y) {
-    const t = Math.max(0, Math.min(1, (y - 166) / (724 - 166)));
+    const t = Math.max(0, Math.min(1, (y - 171) / (660 - 171)));
     return {
-      left: 244 + t * (196 - 244),
-      right: 1149 + t * (1191 - 1149)
+      left: 253 + t * (233 - 253),
+      right: 962 + t * (982 - 962)
     };
   }
 
@@ -283,7 +283,7 @@
       h: y2 - y1,
       cx: left + (col + 0.5) * cw,
       cy: ym,
-      footY: y2 - 14
+      footY: y2 - 11
     };
   }
 
@@ -1408,8 +1408,8 @@
       const cell0 = getCellRect(row, 0);
       return {
         row,
-        x: cell0.x - 56,
-        footY: cell0.footY + 4,
+        x: cell0.x - 32,
+        footY: cell0.footY + 3,
         state: "idle",
         vx: 0,
         animTime: 0,
@@ -2152,12 +2152,12 @@
   // Spawn trophy produced by Uzi (launched right from his hoisted Championship Cup!)
   function spawnUziTrophy(plant) {
     SFX.spawnSunCup();
-    spawnSplat(plant.x, plant.footY - 124, "#ffd54f", 12, 4.2);
-    spawnShockwaveRing(plant.x, plant.footY - 122, "rgba(255, 215, 64, 0.92)");
-    const offsetSide = (Math.random() < 0.5 ? -1 : 1) * (20 + Math.random() * 14);
+    spawnSplat(plant.x, plant.footY - 96, "#ffd54f", 10, 3.6);
+    spawnShockwaveRing(plant.x, plant.footY - 94, "rgba(255, 215, 64, 0.92)");
+    const offsetSide = (Math.random() < 0.5 ? -1 : 1) * (16 + Math.random() * 12);
     state.fallingTrophies.push({
       x: plant.x,
-      y: plant.footY - 122,
+      y: plant.footY - 94,
       targetY: plant.footY + 2,
       vx: offsetSide * 2.1,
       vy: -155,
@@ -2183,13 +2183,13 @@
     state.zombies.push({
       type,
       row,
-      x: cellEnd.x + cellEnd.w + 35 + Math.random() * 20,
+      x: cellEnd.x + cellEnd.w + 145 + Math.random() * 45,
       footY: cellEnd.footY + (Math.random() * 6 - 3),
       hp,
       maxHp: hp,
       // Phase 1 Sion moves at 80% of Normal Zombie speed (1.50 * 0.80 = 1.20)
       cycleRate: (isSion ? 1.20 : isMorde ? 1.48 : isFlag ? 1.62 : 1.50) * rateJitter,
-      strideScale: isSion ? 0.78 : isMorde ? 0.85 : isFlag ? 0.62 : 0.48,
+      strideScale: isSion ? 0.59 : isMorde ? 0.63 : isFlag ? 0.47 : 0.37,
       leanBias: (Math.random() - 0.5) * 2.5,
       uPhase: Math.random() * Math.PI * 2,
       walkPhase: 0,
@@ -2278,7 +2278,7 @@
       return;
     }
     const cellEnd = getCellRect(p.row, COLS - 1);
-    const laneEndX = Math.max(p.x + 260, cellEnd.x + cellEnd.w + 90);
+    const laneEndX = Math.max(p.x + 260, cellEnd.x + cellEnd.w + 160);
     p.cremeCasting = true;
     p.cremeCd = p.cremeCdMax || 15.0;
 
@@ -2543,11 +2543,11 @@
       const isFl = hitZ.type === "flag";
       spawnGib(
         isFl ? "ig_part_glow_arm" : "zb_arm_front",
-        hitZ.x - 6,
-        hitZ.footY - 62,
+        hitZ.x - 5,
+        hitZ.footY - 48,
         hitZ.footY,
         false,
-        isFl ? 0.62 : 0.48
+        isFl ? 0.47 : 0.37
       );
     }
 
@@ -2559,8 +2559,8 @@
       hitZ.isBiting = false;
       hitZ.biteBlend = 0;
       SFX.sionReviveStart();
-      spawnShockwaveRing(hitZ.x, hitZ.footY - 6, "rgba(255, 58, 58, 0.92)");
-      spawnSmokeCloud(hitZ.x, hitZ.footY - 56, 16, "rgba(210, 28, 28, 0.72)");
+      spawnShockwaveRing(hitZ.x, hitZ.footY - 5, "rgba(255, 58, 58, 0.92)");
+      spawnSmokeCloud(hitZ.x, hitZ.footY - 44, 14, "rgba(210, 28, 28, 0.72)");
       return;
     }
 
@@ -2575,11 +2575,11 @@
       const gibKey = hitZ.type === "sion" ? "sn_head_gib" : hitZ.type === "morde" ? "mk_helmet_head" : "zombie_head";
       spawnGib(
         gibKey,
-        hitZ.x - 10,
-        hitZ.footY - (hitZ.type === "morde" || hitZ.type === "sion" ? 124 : 96),
+        hitZ.x - 8,
+        hitZ.footY - (hitZ.type === "morde" || hitZ.type === "sion" ? 96 : 74),
         hitZ.footY,
         true,
-        hitZ.type === "sion" ? 0.95 : hitZ.type === "morde" ? 0.92 : 0.78
+        hitZ.type === "sion" ? 0.72 : hitZ.type === "morde" ? 0.70 : 0.60
       );
       if (hitZ.type === "morde") {
         spawnSmokeCloud(hitZ.x, hitZ.footY - 70, 14, "rgba(24, 230, 155, 0.65)");
@@ -2827,10 +2827,10 @@
           continue;
         }
 
-        // Find closest enemy zombie ahead in Bonk-Choy 1-tile melee boxing range (~115px ahead)
+        // Find closest enemy zombie ahead in Bonk-Choy 1-tile melee boxing range (~92px on PopCap HD grid)
         let boxTarget = null;
         for (const z of state.zombies) {
-          if (z.row === p.row && !z.charmed && !z.headless && !z.knockedOut && z.reviveState !== "reviving" && z.x >= p.x - 22 && z.x - p.x <= 115) {
+          if (z.row === p.row && !z.charmed && !z.headless && !z.knockedOut && z.reviveState !== "reviving" && z.x >= p.x - 18 && z.x - p.x <= 92) {
             if (!boxTarget || z.x < boxTarget.x) boxTarget = z;
           }
         }
@@ -2842,11 +2842,11 @@
             p.punchStepDur = 0.15;
             p.punchStepTimer = p.punchStepDur;
             SFX.boxPunch(false, p.x);
-            damageZombie(boxTarget, 16, Math.min(boxTarget.x, p.x + 74), p.footY - 66, false, "#4dd0e1", 1);
+            damageZombie(boxTarget, 16, Math.min(boxTarget.x, p.x + 56), p.footY - 50, false, "#4dd0e1", 1);
             state.punchWaves.push({
-              x: p.x + 56,
-              y: p.footY - 68,
-              vx: 270,
+              x: p.x + 42,
+              y: p.footY - 52,
+              vx: 225,
               heavy: false,
               color: "#26c6da",
               life: 0.14,
@@ -2863,12 +2863,12 @@
               p.punchStepTimer = p.punchStepDur;
               if (boxTarget) {
                 SFX.boxPunch(false, p.x);
-                damageZombie(boxTarget, 16, Math.min(boxTarget.x, p.x + 80), p.footY - 62, false, "#f48fb1", 1.5);
+                damageZombie(boxTarget, 16, Math.min(boxTarget.x, p.x + 62), p.footY - 48, false, "#f48fb1", 1.5);
               }
               state.punchWaves.push({
-                x: p.x + 62,
-                y: p.footY - 62,
-                vx: 300,
+                x: p.x + 47,
+                y: p.footY - 48,
+                vx: 245,
                 heavy: false,
                 color: "#f06292",
                 life: 0.15,
@@ -2883,12 +2883,12 @@
                 SFX.boxPunch(true, p.x);
                 state.shakeMag = Math.max(state.shakeMag, 2.4);
                 state.shakeTime = Math.max(state.shakeTime, 0.10);
-                damageZombie(boxTarget, 26, Math.min(boxTarget.x, p.x + 88), p.footY - 66, true, "#ffe082", 4);
+                damageZombie(boxTarget, 26, Math.min(boxTarget.x, p.x + 68), p.footY - 50, true, "#ffe082", 4);
               }
               state.punchWaves.push({
-                x: p.x + 68,
-                y: p.footY - 66,
-                vx: 350,
+                x: p.x + 52,
+                y: p.footY - 50,
+                vx: 280,
                 heavy: true,
                 color: "#ffd54f",
                 life: 0.20,
@@ -2933,7 +2933,7 @@
               !z.knockedOut &&
               z.reviveState !== "reviving" &&
               z.x >= p.x - 24 &&
-              z.x < 1345
+              z.x < 1105
             ) {
               if (!bestZ || z.x < bestZ.x) bestZ = z;
             }
@@ -2951,13 +2951,13 @@
           p.jklTargetRow = laneTargets[0].row;
           SFX.singNote(p.jklShots, p.x);
 
-          const startX = p.x + 22;
-          const startY = p.footY - 82;
+          const startX = p.x + 17;
+          const startY = p.footY - 63;
 
           // Launch simultaneous silky Bezier musical streams to EVERY occupied lane (1, 2, or 3 lanes at once!)
           laneTargets.forEach((tz, idx) => {
             const endX = tz.x;
-            const endY = tz.footY - 56;
+            const endY = tz.footY - 44;
             const dist = Math.hypot(endX - startX, endY - startY);
             const dur = Math.max(0.24, Math.min(0.68, dist / 620));
             const laneDiff = tz.row - p.row;
@@ -3010,7 +3010,7 @@
       if (p.beingPulled) continue;
 
       const hasTarget = state.zombies.some(
-        (z) => z.row === p.row && !z.charmed && !z.headless && !z.knockedOut && z.reviveState !== "reviving" && z.x > p.x - 10 && z.x < 1345
+        (z) => z.row === p.row && !z.charmed && !z.headless && !z.knockedOut && z.reviveState !== "reviving" && z.x > p.x - 10 && z.x < 1105
       );
 
       p.shootTimer -= dt;
@@ -3026,9 +3026,9 @@
           state.projectiles.push({
             kind: "akali_blade",
             row: p.row,
-            x: p.x + 48,
-            y: p.footY - 58,
-            vx: 580,
+            x: p.x + 36,
+            y: p.footY - 45,
+            vx: 500,
             damage: PEA_DAMAGE * 5, // 5x normal damage (100 DMG) on stealth shuriken!
             rot: 0
           });
@@ -3041,9 +3041,9 @@
           state.projectiles.push({
             kind: "baby",
             row: p.row,
-            x: p.x + 42,
-            y: p.footY - 62,
-            vx: 360,
+            x: p.x + 32,
+            y: p.footY - 48,
+            vx: 310,
             damage: PEA_DAMAGE,
             phase: Math.random() * Math.PI * 2
           });
@@ -3087,7 +3087,7 @@
         // Silky-smooth Sakiko Parametric Quadratic Bezier Flight!
         if (pr.targetZ && !pr.targetZ.headless && !pr.targetZ.knockedOut && !pr.targetZ.charmed && pr.targetZ.reviveState !== "reviving") {
           pr.endX = pr.targetZ.x;
-          pr.endY = pr.targetZ.footY - 56;
+          pr.endY = pr.targetZ.footY - 44;
           pr.row = pr.targetZ.row;
         }
         const prevT = pr.bezT || 0;
@@ -3155,7 +3155,7 @@
       } else {
         for (const z of state.zombies) {
           if (z.charmed || z.headless || z.knockedOut || z.reviveState === "reviving") continue;
-          const hitRad = z.type === "morde" || z.type === "sion" ? 50 : 42;
+          const hitRad = z.type === "morde" || z.type === "sion" ? 39 : 32;
           if (z.row === pr.row && Math.abs(pr.x - z.x) < hitRad) {
             if (!hitZ || z.x < hitZ.x) hitZ = z;
           }
@@ -3537,7 +3537,7 @@
             maxLife: 0.65
           });
         }
-        const allyRange = z.type === "morde" || z.type === "sion" ? 64 : 46;
+        const allyRange = z.type === "morde" || z.type === "sion" ? 50 : 36;
         const enemyTarget = state.zombies.find(
           (ez) =>
             ez !== z &&
@@ -3589,7 +3589,7 @@
           z.walkPhase = nextP;
           const dp = Math.max(0, nextP - prevP);
           const stanceSweep = 0.16 + 0.84 * Math.abs(Math.sin(nextP));
-          const stepCoeff = z.type === "sion" ? 17.64 : z.type === "morde" ? 18.2 : 36.75 * z.strideScale;
+          const stepCoeff = z.type === "sion" ? 13.3 : z.type === "morde" ? 13.5 : 36.75 * z.strideScale;
           z.x += stepCoeff * stanceSweep * dp;
         }
         if (z.x > 1370) state.zombies.splice(i, 1);
@@ -3633,8 +3633,8 @@
             tp.col = bestCol;
             const destCell = getCellRect(z.row, bestCol);
             // Pull plant right in front of Mordekaiser's Nightfall mace (zero damage!)
-            z.ePullDestX = Math.max(tp.x, Math.min(destCell.cx, z.x - 52));
-            spawnSmokeCloud(tp.x, tp.footY - 30, 8, "rgba(24, 240, 165, 0.72)");
+            z.ePullDestX = Math.max(tp.x, Math.min(destCell.cx, z.x - 42));
+            spawnSmokeCloud(tp.x, tp.footY - 24, 8, "rgba(24, 240, 165, 0.72)");
           }
           continue;
         } else if (z.eState === "pull") {
@@ -3660,22 +3660,22 @@
         }
       }
 
-      const meleeRange = z.type === "morde" || z.type === "sion" ? 64 : 42;
+      const meleeRange = z.type === "morde" || z.type === "sion" ? 50 : 34;
       const charmedTarget = state.zombies.find(
-        (cz) => cz.charmed && !cz.headless && !cz.knockedOut && cz.row === z.row && cz.x <= z.x + 14 && z.x - cz.x <= meleeRange
+        (cz) => cz.charmed && !cz.headless && !cz.knockedOut && cz.row === z.row && cz.x <= z.x + 12 && z.x - cz.x <= meleeRange
       );
       const plantTarget = charmedTarget
         ? null
         : state.plants.find(
-            (p) => p.row === z.row && !p.stealthed && p.x <= z.x + 12 && (z.x - p.x) <= meleeRange
+            (p) => p.row === z.row && !p.stealthed && p.x <= z.x + 10 && (z.x - p.x) <= meleeRange
           );
 
       // Check if Mordekaiser should cast E ("断魂一扼") to pull a distant visible plant!
-      if (z.type === "morde" && !plantTarget && !charmedTarget && z.eCooldown <= 0 && z.x <= 1155) {
+      if (z.type === "morde" && !plantTarget && !charmedTarget && z.eCooldown <= 0 && z.x <= 995) {
         let pullCandidate = null;
         for (const p of state.plants) {
           const dist = z.x - p.x;
-          if (p.row === z.row && !p.stealthed && !p.beingPulled && dist > meleeRange + 14 && dist <= 420) {
+          if (p.row === z.row && !p.stealthed && !p.beingPulled && dist > meleeRange + 12 && dist <= 330) {
             if (!pullCandidate || p.x > pullCandidate.x) {
               pullCandidate = p;
             }
@@ -3692,8 +3692,8 @@
           state.eClawEffects.push({
             row: z.row,
             footY: z.footY,
-            startX: pullCandidate.x - 42,
-            endX: z.x - 42,
+            startX: pullCandidate.x - 32,
+            endX: z.x - 32,
             elapsed: 0,
             windupDur: 0.46,
             totalDur: 0.80
@@ -3773,7 +3773,7 @@
 
         const dp = Math.max(0, nextP - prevP);
         const stanceSweep = 0.16 + 0.84 * Math.abs(Math.sin(nextP));
-        const stepCoeff = z.type === "sion" ? 17.64 : z.type === "morde" ? 18.2 : 36.75 * z.strideScale;
+        const stepCoeff = z.type === "sion" ? 13.3 : z.type === "morde" ? 13.5 : 36.75 * z.strideScale;
         z.x -= stepCoeff * stanceSweep * dp;
       }
 
@@ -3919,9 +3919,9 @@
             ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(cell.cx, cell.y + 12);
-            ctx.lineTo(endCell.x + endCell.w, cell.y + 12);
+            ctx.lineTo(endCell.x + endCell.w + 130, cell.y + 12);
             ctx.moveTo(cell.cx, cell.y + cell.h - 12);
-            ctx.lineTo(endCell.x + endCell.w, cell.y + cell.h - 12);
+            ctx.lineTo(endCell.x + endCell.w + 130, cell.y + cell.h - 12);
             ctx.stroke();
           }
           ctx.strokeStyle =
@@ -3934,9 +3934,10 @@
           ctx.strokeRect(cell.x + 4, cell.y + 4, cell.w - 8, cell.h - 8);
           ctx.globalAlpha = 0.56;
           const spr = heroDef.id === "bin" && images.bin_back ? images.bin_back : images[heroDef.spriteKey];
-          const w = heroDef.id === "uzi" ? 96 : heroDef.id === "bin" ? 104 : heroDef.id === "jkl" ? 100 : heroDef.id === "creme" ? 106 : 112;
-          const h = heroDef.id === "uzi" ? 136 : heroDef.id === "bin" ? 128 : heroDef.id === "jkl" ? 136 : heroDef.id === "creme" ? 142 : 114;
-          ctx.drawImage(spr, cell.cx - w * 0.5, cell.footY - h + 8, w, h);
+          const rowScale = 0.74 + row * 0.01;
+          const w = (heroDef.id === "uzi" ? 98 : heroDef.id === "bin" ? 108 : heroDef.id === "jkl" ? 104 : heroDef.id === "creme" ? 112 : 116) * rowScale;
+          const h = (heroDef.id === "uzi" ? 140 : heroDef.id === "bin" ? 135 : heroDef.id === "jkl" ? 142 : heroDef.id === "creme" ? 149 : 118) * rowScale;
+          ctx.drawImage(spr, cell.cx - w * 0.5, cell.footY - h + 6, w, h);
           ctx.restore();
         } else if (state.selectedTool === "shovel" && existing) {
           ctx.save();
@@ -3960,7 +3961,7 @@
           ctx.save();
           const endCell = getCellRect(row, COLS - 1);
           const x0 = cell.cx;
-          const x1 = endCell.x + endCell.w + 40;
+          const x1 = endCell.x + endCell.w + 130;
           const pulse = 0.72 + Math.sin(state.time * 7.5) * 0.22;
           const g = ctx.createLinearGradient(x0, 0, x1, 0);
           g.addColorStop(0, `rgba(255, 36, 64, ${0.26 * pulse})`);
@@ -4013,8 +4014,8 @@
 
       const trackLeft = ef.startX;
       const trackRight = ef.endX;
-      const trackW = Math.max(40, trackRight - trackLeft);
-      const cy = ef.footY - 12;
+      const trackW = Math.max(36, trackRight - trackLeft);
+      const cy = ef.footY - 10;
 
       // 1. Spectral Shadow Isles Emerald Ground Corridor
       const alpha = isPulling ? (1 - pullProg) * 0.85 : windProg * 0.78;
@@ -4026,21 +4027,22 @@
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.roundRect
-        ? ctx.roundRect(trackLeft, cy - 26, trackW, 52, 12)
-        : ctx.rect(trackLeft, cy - 26, trackW, 52);
+        ? ctx.roundRect(trackLeft, cy - 20, trackW, 40, 10)
+        : ctx.rect(trackLeft, cy - 20, trackW, 40);
       ctx.fill();
 
       ctx.strokeStyle = `rgba(56, 255, 190, ${alpha * 0.9})`;
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.0;
       ctx.stroke();
 
       // 2. Giant Ghostly Emerald Skeletal Claw (erupts behind plant, clenches, and rakes rightward!)
       const clawX = isPulling
-        ? trackLeft + (trackRight - 36 - trackLeft) * (1 - Math.pow(1 - pullProg, 3))
-        : trackLeft + 12 * (1 - windProg);
+        ? trackLeft + (trackRight - 28 - trackLeft) * (1 - Math.pow(1 - pullProg, 3))
+        : trackLeft + 10 * (1 - windProg);
       const clench = isPulling ? 1.0 : windProg * 0.35;
 
-      ctx.translate(clawX, cy - 10);
+      ctx.translate(clawX, cy - 8);
+      ctx.scale(0.76, 0.76);
       ctx.globalAlpha = isPulling ? Math.max(0, 1 - pullProg * 0.55) : Math.min(1, windProg * 1.4);
 
       // Eerie emerald aura glow
@@ -4085,6 +4087,9 @@
 
       ctx.save();
       ctx.translate(p.x, p.footY);
+      // Unified PopCap 2.8K HD cell proportion with gentle row perspective (0.74 top -> 0.78 bottom)
+      const plantScale = 0.74 + p.row * 0.01;
+      ctx.scale(plantScale, plantScale);
 
       ctx.fillStyle = "rgba(22, 46, 10, 0.36)";
       ctx.beginPath();
@@ -4675,8 +4680,8 @@
   }
 
   const BONE_PIVOTS = {
-    zb_arm_front: [27.04, 13.52],
-    zb_arm_back: [27.04, 13.52],
+    zb_arm_front: [22.5, 12.0],
+    zb_arm_back: [22.5, 12.0],
     zb_head_upper: [83.72, 120.12],
     zb_jaw: [50.44, 5.72],
     zb_shoe_front: [63.44, 12.48],
@@ -4991,8 +4996,8 @@
       ctx.translate(z.x, z.footY);
 
       if (!z.knockedOut) {
-        const sw = z.type === "morde" || z.type === "sion" ? 38 : 24;
-        const sh = z.type === "morde" || z.type === "sion" ? 11 : 7;
+        const sw = z.type === "morde" || z.type === "sion" ? 29 : 19;
+        const sh = z.type === "morde" || z.type === "sion" ? 8.5 : 5.5;
         ctx.fillStyle = z.charmed ? "rgba(255, 80, 185, 0.34)" : "rgba(15, 32, 8, 0.36)";
         ctx.beginPath();
         ctx.ellipse(0, 0, sw, sh, 0, 0, Math.PI * 2);
@@ -5102,15 +5107,15 @@
       } else {
         const torOrigin = [hip[0] + 3, hip[1] + 6];
 
-        const walkBackArm = torsoAng + 16 - Math.cos(p - 0.35) * 19;
-        const eatBackArm = torsoAng + 54 - Math.sin(z.chompPhase) * 20;
+        const walkBackArm = torsoAng + 28 - Math.cos(p - 0.35) * 16;
+        const eatBackArm = torsoAng + 56 - Math.sin(z.chompPhase) * 18;
         const backArmAng = lerp(walkBackArm, eatBackArm, bb) - collapseEase * 25;
 
-        const walkFrontArm = torsoAng + 13 + Math.cos(p - 0.35) * 21;
-        const eatFrontArm = torsoAng + 50 + Math.sin(z.chompPhase) * 22;
+        const walkFrontArm = torsoAng + 22 + Math.cos(p - 0.35) * 18;
+        const eatFrontArm = torsoAng + 50 + Math.sin(z.chompPhase) * 20;
         const frontArmAng = lerp(walkFrontArm, eatFrontArm, bb) - collapseEase * 22;
 
-        const backShoulder = fkPoint(torOrigin, -46, -68, torsoAng);
+        const backShoulder = fkPoint(torOrigin, -46, -80, torsoAng);
         drawBone(ctx, "zb_arm_back", backShoulder, backArmAng);
 
         drawBone(ctx, "zb_back_thigh", bHip, backLeg.thigh);
@@ -5141,7 +5146,7 @@
         }
 
         if (!z.lostArm) {
-          const frontShoulder = fkPoint(torOrigin, -18, -68, torsoAng);
+          const frontShoulder = fkPoint(torOrigin, -14, -90, torsoAng);
           drawBone(ctx, "zb_arm_front", frontShoulder, frontArmAng);
         }
       }
@@ -5173,20 +5178,20 @@
       ctx.save();
       ctx.translate(m.x, m.footY);
 
-      ctx.fillStyle = "rgba(0, 0, 0, 0.36)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.30)";
       ctx.beginPath();
-      ctx.ellipse(0, -2, 48, 13, 0, 0, Math.PI * 2);
+      ctx.ellipse(5, -2, 29, 7.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
       const chugY = m.state === "charging"
-        ? Math.sin(m.animTime * 38) * 2.5
-        : Math.sin(state.time * 10 + m.row) * 1.0;
+        ? Math.sin(m.animTime * 38) * 1.8
+        : Math.sin(state.time * 10 + m.row) * 0.75;
       ctx.translate(0, chugY);
 
       if (images.sion_mower) {
-        const w = 128;
-        const h = 102;
-        ctx.drawImage(images.sion_mower, -w * 0.5, -h + 8, w, h);
+        const w = 84;
+        const h = 61;
+        ctx.drawImage(images.sion_mower, -w * 0.5, -h + 4, w, h);
       }
 
       if (m.state === "charging") {
@@ -5194,7 +5199,7 @@
         const fb = images[`sion_fireball_${fIdx}`] || images.sion_fireball_0;
         if (fb) {
           ctx.globalAlpha = 0.88;
-          ctx.drawImage(fb, -95, -92, 195, 102);
+          ctx.drawImage(fb, -62, -58, 128, 64);
         }
       }
 
@@ -5209,7 +5214,7 @@
       const t = pw.life / pw.maxLife;
       ctx.globalAlpha = Math.min(1, t * 1.35);
       ctx.translate(pw.x, pw.y);
-      const rad = pw.heavy ? 36 : 24;
+      const rad = pw.heavy ? 27 : 19;
 
       // Glowing crescent fist-wind arc + fist core!
       const g = ctx.createRadialGradient(0, 0, 2, 0, 0, rad * 1.25);
@@ -5244,7 +5249,7 @@
           glowGrad.addColorStop(0.5, "rgba(92, 133, 255, 0.24)");
           glowGrad.addColorStop(1, "rgba(184, 224, 255, 0.52)");
           ctx.strokeStyle = glowGrad;
-          ctx.lineWidth = 22;
+          ctx.lineWidth = 17;
           ctx.lineCap = "round";
           ctx.beginPath();
           for (let k = 0; k < pr.trail.length; k++) {
@@ -5261,13 +5266,13 @@
           staffGrad.addColorStop(1, "rgba(240, 248, 255, 0.96)");
           ctx.strokeStyle = staffGrad;
           for (let lineIdx = -2; lineIdx <= 2; lineIdx++) {
-            ctx.lineWidth = lineIdx === 0 ? 1.8 : 1.05;
+            ctx.lineWidth = lineIdx === 0 ? 1.5 : 0.9;
             ctx.beginPath();
             for (let k = 0; k < pr.trail.length; k++) {
               const pt = pr.trail[k];
               const taper = k / (pr.trail.length - 1);
-              const wave = Math.sin(pr.phase - k * 0.28) * 1.6 * taper;
-              const py = pt.y + lineIdx * 4.2 * (0.55 + 0.45 * taper) + wave;
+              const wave = Math.sin(pr.phase - k * 0.28) * 1.3 * taper;
+              const py = pt.y + lineIdx * 3.3 * (0.55 + 0.45 * taper) + wave;
               if (k === 0) ctx.moveTo(pt.x, py);
               else ctx.lineTo(pt.x, py);
             }
@@ -5280,10 +5285,10 @@
             ctx.fillStyle = "rgba(235, 246, 255, 0.86)";
             ctx.shadowColor = "#5c85ff";
             ctx.shadowBlur = 6;
-            ctx.font = '800 12px "Segoe UI Symbol", sans-serif';
+            ctx.font = '800 10.5px "Segoe UI Symbol", sans-serif';
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("♪", midNode.x, midNode.y - 6);
+            ctx.fillText("♪", midNode.x, midNode.y - 5);
           }
           ctx.restore();
         }
@@ -5291,7 +5296,7 @@
         // 2. Crystalline Sakiko Sapphire-Indigo-White Musical Note Orb!
         ctx.save();
         ctx.translate(pr.x, pr.y);
-        const orbR = 17;
+        const orbR = 13.5;
         const grad = ctx.createRadialGradient(0, 0, 1.5, 0, 0, orbR * 1.65);
         grad.addColorStop(0, "rgba(255, 255, 255, 1)");
         grad.addColorStop(0.32, "rgba(176, 218, 255, 0.94)");
@@ -5304,7 +5309,7 @@
 
         // Crisp glowing crystalline orb rim
         ctx.strokeStyle = "rgba(224, 242, 255, 0.96)";
-        ctx.lineWidth = 1.9;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.arc(0, 0, orbR * 0.78, 0, Math.PI * 2);
         ctx.stroke();
@@ -5312,8 +5317,8 @@
         // Crisp white musical note emblem inside the glowing sphere
         ctx.fillStyle = "#ffffff";
         ctx.shadowColor = "#4263eb";
-        ctx.shadowBlur = 10;
-        ctx.font = '900 17px "Segoe UI Symbol", "Microsoft YaHei", sans-serif';
+        ctx.shadowBlur = 8;
+        ctx.font = '900 14px "Segoe UI Symbol", "Microsoft YaHei", sans-serif';
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(pr.glyph || "♪", 0, 1);
@@ -5325,31 +5330,31 @@
       ctx.translate(pr.x, pr.y);
 
       if (pr.kind === "baby") {
-        ctx.translate(0, Math.sin(pr.phase) * 3);
+        ctx.translate(0, Math.sin(pr.phase) * 2.5);
         if (images.baby_proj) {
-          ctx.drawImage(images.baby_proj, -56, -28, 96, 54);
+          ctx.drawImage(images.baby_proj, -43, -21, 74, 42);
         }
       } else {
-        const grad = ctx.createRadialGradient(0, 0, 3, 0, 0, 28);
+        const grad = ctx.createRadialGradient(0, 0, 2.5, 0, 0, 22);
         grad.addColorStop(0, "rgba(255, 255, 255, 0.9)");
         grad.addColorStop(0.5, "rgba(0, 229, 255, 0.65)");
         grad.addColorStop(1, "rgba(0, 184, 212, 0)");
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(0, 0, 28, 0, Math.PI * 2);
+        ctx.arc(0, 0, 22, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.rotate(pr.rot);
         ctx.fillStyle = "#e0f7fa";
         ctx.strokeStyle = "#00838f";
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 1.8;
         for (let b = 0; b < 3; b++) {
           ctx.rotate((Math.PI * 2) / 3);
           ctx.beginPath();
-          ctx.moveTo(0, -4);
-          ctx.lineTo(25, 0);
-          ctx.lineTo(0, 4);
-          ctx.lineTo(-7, 0);
+          ctx.moveTo(0, -3.2);
+          ctx.lineTo(20, 0);
+          ctx.lineTo(0, 3.2);
+          ctx.lineTo(-5.5, 0);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
@@ -5365,7 +5370,7 @@
       ctx.save();
       ctx.translate(tr.x, tr.y);
       const pulse = 0.5 + 0.5 * Math.sin(tr.phase * 1.6);
-      const s = 1 + Math.sin(tr.phase) * 0.05;
+      const s = (1 + Math.sin(tr.phase) * 0.05) * 0.78;
       ctx.scale(s, s);
 
       // 1. High-contrast warm golden ground/backdrop spotlight disk
@@ -5902,11 +5907,11 @@
       ctx.globalAlpha = 0.9;
       const heroDef = HERO_DEFS[state.selectedTool];
       if (heroDef && images[heroDef.spriteKey]) {
-        const w = heroDef.id === "uzi" ? 84 : 96;
-        const h = heroDef.id === "uzi" ? 120 : 98;
+        const w = heroDef.id === "uzi" ? 68 : heroDef.id === "bin" ? 74 : heroDef.id === "jkl" ? 72 : heroDef.id === "creme" ? 76 : 76;
+        const h = heroDef.id === "uzi" ? 96 : heroDef.id === "bin" ? 92 : heroDef.id === "jkl" ? 96 : heroDef.id === "creme" ? 100 : 78;
         ctx.drawImage(images[heroDef.spriteKey], state.mouseX - w * 0.5, state.mouseY - h * 0.58, w, h);
       } else if (state.selectedTool === "shovel") {
-        drawHextechSpade(ctx, state.mouseX, state.mouseY, 1.25);
+        drawHextechSpade(ctx, state.mouseX, state.mouseY, 1.05);
       }
       ctx.restore();
     }
@@ -6327,7 +6332,7 @@
 
   function drawCremeSkills() {
     for (const sk of state.cremeSkills) {
-      const cy = sk.footY - 48;
+      const cy = sk.footY - 37;
       const laneW = sk.endX - sk.originX;
 
       // 1. Fate Sealed Dual-Rail Ink Corridor (Phase 1 -> Phase 3)
@@ -6340,8 +6345,8 @@
           corrAlpha = Math.max(0, 1 - (sk.elapsed - sk.tDashEnd) / 0.44);
         }
         const halfH = sk.elapsed < sk.tDashStart
-          ? 44 - (sk.elapsed / sk.tDashStart) * 10
-          : 36;
+          ? 34 - (sk.elapsed / sk.tDashStart) * 8
+          : 27;
 
         // Deep obsidian ink shadow strip
         const gLane = ctx.createLinearGradient(sk.originX, 0, sk.endX, 0);
@@ -6483,13 +6488,13 @@
 
       // 4. Spirit Afterimages & Dashing Yone Spirit Form (Phase 2 -> Phase 4)
       if (images.creme_spirit) {
-        const sw = 112, sh = 149;
+        const sw = 85, sh = 113;
         for (const af of sk.afterimages) {
           const a = Math.max(0, af.life / af.maxLife);
           ctx.save();
           ctx.globalAlpha = a * 0.45;
           ctx.translate(af.x, sk.footY);
-          ctx.drawImage(images.creme_spirit, -sw * 0.5, -sh + 12, sw, sh);
+          ctx.drawImage(images.creme_spirit, -sw * 0.5, -sh + 9, sw, sh);
           ctx.restore();
         }
         if (sk.elapsed >= sk.tDashStart && sk.elapsed < sk.tDetonate) {
@@ -6498,9 +6503,9 @@
           const isHolding = sk.elapsed >= sk.tDashEnd && sk.elapsed < sk.tSnapStart;
           const lean = sk.elapsed < sk.tDashEnd ? 0.24 : sk.elapsed >= sk.tSnapStart ? -0.26 : 0.08;
           ctx.rotate(lean);
-          ctx.drawImage(images.creme_spirit, -sw * 0.5, -sh + 12, sw, sh);
+          ctx.drawImage(images.creme_spirit, -sw * 0.5, -sh + 9, sw, sh);
           // Iconic Crossed Steel + Crimson Dual Katanas in Spirit Form!
-          drawYoneCrossedBlades(ctx, 10, -64, isHolding ? 1.15 : 0.95, 0.95, isHolding);
+          drawYoneCrossedBlades(ctx, 8, -48, isHolding ? 0.90 : 0.74, 0.95, isHolding);
           ctx.restore();
         }
       }
@@ -6512,7 +6517,7 @@
           : 0;
         for (const z of sk.markedZombies) {
           if (!state.zombies.includes(z) || z.headless || z.knockedOut) continue;
-          drawAzakanaMark(ctx, z.x, z.footY - 96, sk.elapsed, tighten);
+          drawAzakanaMark(ctx, z.x, z.footY - 76, sk.elapsed, tighten);
         }
       }
 
@@ -6523,19 +6528,19 @@
         for (const dp of sk.detonatePoints) {
           ctx.save();
           // Towering Crimson-Gold Vertical Soul Pillar
-          const pilW = (28 + detProg * 24) * fade;
-          const pilH = 220 * (0.65 + detProg * 0.45);
+          const pilW = (22 + detProg * 19) * fade;
+          const pilH = 172 * (0.65 + detProg * 0.45);
           const pg = ctx.createLinearGradient(dp.x, dp.footY, dp.x, dp.footY - pilH);
           pg.addColorStop(0, `rgba(255, 224, 148, ${fade * 0.95})`);
           pg.addColorStop(0.35, `rgba(255, 32, 62, ${fade * 0.90})`);
           pg.addColorStop(1, "rgba(180, 10, 38, 0)");
           ctx.fillStyle = pg;
           ctx.shadowColor = "#ff183c";
-          ctx.shadowBlur = 20;
+          ctx.shadowBlur = 16;
           ctx.fillRect(dp.x - pilW * 0.5, dp.footY - pilH, pilW, pilH);
 
           // Giant Sharp X-Cross Execution Slash Burst
-          drawYoneCrossedBlades(ctx, dp.x, dp.footY - 62, 1.3 + detProg * 0.55, fade, true);
+          drawYoneCrossedBlades(ctx, dp.x, dp.footY - 48, 1.0 + detProg * 0.42, fade, true);
           ctx.restore();
         }
       }
